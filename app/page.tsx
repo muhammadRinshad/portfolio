@@ -61,8 +61,8 @@ export default function Home() {
           </div>
         </div>
         <Work />
-        {/* Sits above Work's fixed panel (z-20) so it slides over it, like the footer does */}
-        <div className="relative" style={{ zIndex: 25, background: "var(--color-charcoal)" }}>
+        {/* Pulled up one screen: slides over Work's pinned panel (z-20), like a stack */}
+        <div className="relative" style={{ zIndex: 25, background: "var(--color-charcoal)", marginTop: "-100svh" }}>
           <Experience />
           <TechStack />
           <Education />

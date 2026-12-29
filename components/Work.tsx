@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useLayoutEffect } from "react";
+import { useRef, useEffect } from "react";
 
 const projects = [
     {
@@ -42,66 +42,50 @@ const projects = [
 
 export default function Work() {
     const wrapperRef = useRef<HTMLDivElement>(null);
-    const panelRef = useRef<HTMLDivElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
     const barRef = useRef<HTMLDivElement>(null);
     const counterRef = useRef<HTMLSpanElement>(null);
 
-    // Hide below viewport before first paint
-    useLayoutEffect(() => {
-        if (panelRef.current) {
-            panelRef.current.style.transform = `translateY(${window.innerHeight}px)`;
-        }
-    }, []);
-
     useEffect(() => {
         const wrapper = wrapperRef.current;
-        const panel = panelRef.current;
         const track = trackRef.current;
-        if (!wrapper || !panel || !track) return;
+        if (!wrapper || !track) return;
 
+        /*
+         * Layout (all native scrolling, no JS moving things vertically):
+         *   wrapper height = one screen + maxTranslate + one screen
+         *   panel = position: sticky, one screen tall
+         * While the panel is stuck, the first maxTranslate px of scrolling slide the cards sideways.
+         * The last screen of the wrapper is for Experience, which is pulled up by one screen
+         * (page.tsx) and slides over the still-stuck panel.
+         */
         let maxTranslate = 0;
-        let wrapperH = 0;
-
-        const measure = () => {
-            track.style.transform = "translateX(0)";
-            maxTranslate = Math.max(0, track.scrollWidth - window.innerWidth);
-            /*
-             * Wrapper height = IH + maxTranslate
-             *
-             * Entry starts 1 full screen (IH) before the wrapper reaches
-             * the viewport top — the panel rises over TechStack with zero gap.
-             * Horizontal scroll uses exactly maxTranslate px.
-             * When horizontal ends, the wrapper bottom is exactly at the
-             * viewport bottom so the footer (z-index:25) slides in immediately.
-             */
-            wrapperH = window.innerHeight + maxTranslate;
-            wrapper.style.height = `${wrapperH}px`;
-            update();
-        };
+        let lastW = 0;
+        let lastH = 0;
 
         const update = () => {
-            const IH = window.innerHeight;
-            // scrolled < 0 means wrapper hasn't reached viewport top yet
             const scrolled = -wrapper.getBoundingClientRect().top;
-
-            // Entry: the panel rises in step with the page (it sits exactly where the wrapper is),
-            // so it follows the section above with no gap and covers none of it.
-            const PRE = IH;
-            const entryP = Math.max(0, Math.min(1, (scrolled + PRE) / PRE));
-            panel.style.transform = `translateY(${(1 - entryP) * IH}px)`;
-
-            // Horizontal: scrolled 0 → maxTranslate (after entry finishes)
-            const hP = maxTranslate > 0
-                ? Math.max(0, Math.min(1, scrolled / maxTranslate))
-                : 0;
-            track.style.transform = `translateX(-${hP * maxTranslate}px)`;
-
+            const hP = maxTranslate > 0 ? Math.max(0, Math.min(1, scrolled / maxTranslate)) : 0;
+            track.style.transform = `translate3d(${-hP * maxTranslate}px,0,0)`;
             if (barRef.current) barRef.current.style.transform = `scaleX(${hP})`;
             if (counterRef.current) {
                 const idx = Math.min(projects.length - 1, Math.floor(hP * projects.length));
                 counterRef.current.textContent = `0${idx + 1} / 0${projects.length}`;
             }
+        };
+
+        const measure = () => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            // Phones resize the viewport when the address bar hides/shows while scrolling.
+            // Re-measuring then would change this section's height and make the page jump.
+            if (w === lastW && Math.abs(h - lastH) < 160) return update();
+            lastW = w;
+            lastH = h;
+            track.style.transform = "translate3d(0,0,0)";
+            maxTranslate = Math.max(0, track.scrollWidth - w);
+            wrapper.style.height = `calc(200svh + ${maxTranslate}px)`;
+            update();
         };
 
         measure();
@@ -115,18 +99,14 @@ export default function Work() {
 
     return (
         <section id="work">
-            <div ref={wrapperRef} style={{ height: "100vh" }}>
+            <div ref={wrapperRef} style={{ height: "200svh" }}>
                 <div
-                    ref={panelRef}
+                    className="sticky top-0"
                     style={{
-                        position: "fixed",
-                        inset: 0,
+                        height: "100svh",
                         zIndex: 20,
                         background: "var(--color-charcoal)",
                         overflow: "hidden",
-                        willChange: "transform",
-                        // Start below the screen in the server HTML too, so the panel never flashes over the hero before JS runs.
-                        transform: "translateY(100vh)",
                     }}
                 >
                     {/* Section title */}
@@ -175,7 +155,7 @@ export default function Work() {
                                 className="group relative overflow-hidden rounded-3xl bg-charcoal-light cursor-pointer"
                                 style={{
                                     flexShrink: 0,
-                                    width: "min(80vw, calc(100vh - 130px))",
+                                    width: "min(80vw, calc(100svh - 130px))",
                                     aspectRatio: "1 / 1",
                                     display: "block",
                                     textDecoration: "none",

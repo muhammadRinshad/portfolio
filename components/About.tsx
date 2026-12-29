@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { motion, useTransform, useMotionValue, MotionValue } from "framer-motion";
 
 const PHOTO = "/me%20cartoon%203.webp";
@@ -12,28 +12,10 @@ const BAND_VH = 16; // height of the blur band on the photo, in screen heights (
 const P1 = "MERN Stack Developer with a BCA degree and strong hands-on experience in building full-stack web applications using MongoDB, Express, React, and Node.js.";
 const P2 = "Developed a complete social media application and multiple mini-projects. Built and deployed live landing pages using Next.js, TypeScript, and Framer Motion. A proactive team player with leadership skills and a passion for building scalable web solutions.";
 
-/* Each character is its own component so useTransform is called at component level */
-function Char({
-    char,
-    progress,
-    start,
-    end,
-}: {
-    char: string;
-    progress: MotionValue<number>;
-    start: number;
-    end: number;
-}) {
-    const opacity = useTransform(progress, [start, end], [0.12, 1]);
-    return (
-        <motion.span style={{ opacity, display: "inline-block" }}>
-            {char}
-        </motion.span>
-    );
-}
-
 /*
  * Renders multiple paragraphs as one continuous letter-by-letter reveal.
+ * One CSS variable (--p, 0 to 1) on the wrapper drives every letter: each letter's opacity is a
+ * CSS calc of --p, so scrolling updates a single style instead of hundreds of animated values.
  * Words are wrapped in nowrap spans so lines never break mid-word.
  */
 function RevealParagraphs({
@@ -47,13 +29,19 @@ function RevealParagraphs({
     rangeStart: number;
     rangeEnd: number;
 }) {
+    const ref = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const set = (v: number) => ref.current?.style.setProperty("--p", v.toFixed(4));
+        set(progress.get());
+        return progress.on("change", set);
+    }, [progress]);
+
     const total = texts.reduce((sum, t) => sum + t.length, 0);
     const gap   = (rangeEnd - rangeStart) / total;
-
     let globalIdx = 0;
 
     return (
-        <>
+        <div ref={ref} className="space-y-4" style={{ "--p": 0 } as CSSProperties}>
             {texts.map((text, ti) => {
                 const words = text.split(" ");
                 return (
@@ -62,9 +50,14 @@ function RevealParagraphs({
                             const letters = word.split("").map((char) => {
                                 const i     = globalIdx++;
                                 const start = rangeStart + i * gap;
-                                const end   = Math.min(start + gap * 4, rangeEnd);
+                                const span  = Math.min(gap * 4, rangeEnd - start) || gap;
                                 return (
-                                    <Char key={i} char={char} progress={progress} start={start} end={end} />
+                                    <span
+                                        key={i}
+                                        style={{ opacity: `clamp(0.12, calc(0.12 + 0.88 * (var(--p) - ${start.toFixed(4)}) / ${span.toFixed(4)}), 1)` }}
+                                    >
+                                        {char}
+                                    </span>
                                 );
                             });
                             const hasSpace = wi < words.length - 1;
@@ -81,7 +74,7 @@ function RevealParagraphs({
                     </span>
                 );
             })}
-        </>
+        </div>
     );
 }
 
@@ -131,12 +124,12 @@ export default function About() {
         <section
             ref={sectionRef}
             id="about"
-            className="relative flex flex-col lg:flex-row lg:min-h-screen w-full bg-transparent overflow-hidden"
+            className="relative flex flex-col lg:flex-row min-h-[100svh] lg:min-h-screen w-full bg-transparent overflow-hidden"
             // Clips the pinned photo below to this section's box, so it only shows while About is on screen.
             style={{ clipPath: "inset(0)" }}
         >
             {/* Decorative background text */}
-            <div className="absolute top-20 lg:top-32 left-0 w-full overflow-hidden leading-none opacity-[0.04] select-none pointer-events-none z-0">
+            <div className="absolute top-16 lg:top-32 left-0 w-full overflow-hidden leading-none opacity-[0.04] select-none pointer-events-none z-0">
                 <div className="font-display font-black text-[18vw] whitespace-nowrap text-ivory">
                     ABOUT ME ABOUT ME
                 </div>
