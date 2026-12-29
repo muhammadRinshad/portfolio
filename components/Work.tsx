@@ -4,13 +4,6 @@ import { useRef, useEffect, useLayoutEffect } from "react";
 
 const projects = [
     {
-        id: 1,
-        title: "Haris & Co Academy",
-        category: "Educational Platform · Next.js",
-        image: "/projects/haca%20banner.webp",
-        url: "https://www.harisandcoacademy.com/",
-    },
-    {
         id: 2,
         title: "Marketing School",
         category: "Academy Branding Page · Next.js",
@@ -92,8 +85,9 @@ export default function Work() {
             // scrolled < 0 means wrapper hasn't reached viewport top yet
             const scrolled = -wrapper.getBoundingClientRect().top;
 
-            // Entry: begins IH/2 before wrapper reaches top, matching ScrollStack pinEnd
-            const PRE = IH / 2;
+            // Entry: the panel rises in step with the page (it sits exactly where the wrapper is),
+            // so it follows the section above with no gap and covers none of it.
+            const PRE = IH;
             const entryP = Math.max(0, Math.min(1, (scrolled + PRE) / PRE));
             panel.style.transform = `translateY(${(1 - entryP) * IH}px)`;
 
@@ -131,6 +125,8 @@ export default function Work() {
                         background: "var(--color-charcoal)",
                         overflow: "hidden",
                         willChange: "transform",
+                        // Start below the screen in the server HTML too, so the panel never flashes over the hero before JS runs.
+                        transform: "translateY(100vh)",
                     }}
                 >
                     {/* Section title */}
@@ -141,14 +137,14 @@ export default function Work() {
                         <div className="flex items-center gap-4 mb-3">
                             <div className="h-[1px] w-8 bg-gray-cool" />
                             <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
-                                My Portfolio
+                                More Work
                             </span>
                         </div>
                         <h2
                             className="font-display font-black text-ivory leading-none"
                             style={{ fontSize: "clamp(1.8rem, 4vw, 3.8rem)" }}
                         >
-                            FEATURED
+                            MORE
                             <br />
                             <span className="text-gray-cool opacity-40">PROJECTS</span>
                         </h2>

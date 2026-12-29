@@ -6,20 +6,15 @@ import Image from "next/image";
 import ParticleText from "./ParticleText";
 
 
-interface HeroProps {
-    onEnter?: () => void;
-}
-
-export default function Hero({ onEnter }: HeroProps) {
+export default function Hero() {
     const heroRef = useRef<HTMLElement | null>(null);
 
     return (
         <section
             ref={heroRef}
             id="home"
-            className="relative min-h-screen flex flex-col lg:flex-row overflow-hidden cursor-pointer select-none"
+            className="relative min-h-screen flex flex-col lg:flex-row overflow-hidden select-none"
             style={{ background: "#F5F5F0" }}
-            onClick={onEnter}
         >
             {/* Name & Designation — shifted up on mobile */}
             <div className="section-content flex-1 flex flex-col justify-start lg:justify-center pr-4 z-10">
@@ -63,16 +58,16 @@ export default function Hero({ onEnter }: HeroProps) {
             {/* Desktop spacer — photo lives in fixed layer in page.tsx */}
             <div className="hidden lg:flex flex-1" />
 
-            {/* Click-to-explore hint */}
+            {/* Scroll hint */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.8, duration: 1 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 pointer-events-none"
+                className="absolute bottom-8 left-1/2 lg:left-1/4 -translate-x-1/2 flex flex-col items-center gap-3 pointer-events-none"
                 style={{ zIndex: 10 }}
             >
                 <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase text-gray-400">
-                    Click to explore
+                    Scroll to explore
                 </span>
                 <div className="relative w-10 h-10 flex items-center justify-center">
                     <motion.div

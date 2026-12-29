@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useRef } from "react";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { Fragment, useEffect, useRef } from "react";
+import { motion, useTransform, useMotionValue, MotionValue } from "framer-motion";
 
 const PHOTO = "/me%20cartoon%203.webp";
+/** How long About holds in place (in screen heights of scrolling) while its paragraph reveals. */
+export const ABOUT_HOLD_VH = 90;
+const BAND_VH = 16; // height of the blur band on the photo, in screen heights (vh)
 
 const P1 = "MERN Stack Developer with a BCA degree and strong hands-on experience in building full-stack web applications using MongoDB, Express, React, and Node.js.";
 const P2 = "Developed a complete social media application and multiple mini-projects. Built and deployed live landing pages using Next.js, TypeScript, and Framer Motion. A proactive team player with leadership skills and a passion for building scalable web solutions.";
@@ -86,21 +89,51 @@ export default function About() {
     const sectionRef = useRef<HTMLElement>(null);
 
     /*
-     * "start start" → progress=0 when section top hits viewport top (scroll=0,
-     *   the exact moment the user enters from the hero).
-     * "0.75 start" → progress=1 when 75% of the section has scrolled past the
-     *   viewport top — all text is revealed while still well inside the section.
+     * Both effects follow the top edge of the next section (Main Project), because this
+     * section is pinned: once it reaches its place it holds for ABOUT_HOLD_VH of scrolling
+     * (a spacer in page.tsx), then Main Project slides up over it.
+     *
+     * revealP: the paragraph reveals letter by letter during the hold, i.e. while that edge
+     *   moves from (screen height + hold) up to the bottom of the screen.
+     * exitP: blur band on the photo. It rides just above that edge, so the blur rises from
+     *   the bottom as the section covers this one. 0 while the edge is at or below the bottom
+     *   of the screen, 1 when it reaches the top. The photo itself never moves or resizes.
+     * Both are tied to scroll, so scrolling back up plays them in reverse.
      */
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start start", "0.75 start"],
-    });
+    const revealP = useMotionValue(0);
+    const exitP = useMotionValue(0);
+    useEffect(() => {
+        const update = () => {
+            const next = document.getElementById("featured");
+            if (!next) return;
+            const top = next.getBoundingClientRect().top;
+            const vh = window.innerHeight;
+            const hold = (ABOUT_HOLD_VH / 100) * vh;
+            // Where that edge is when this section pins: its own height below the top of the
+            // screen, or the screen height if this section is taller (it pins bottom-aligned).
+            const pinned = Math.min(vh, sectionRef.current?.offsetHeight ?? vh);
+            revealP.set(Math.min(1, Math.max(0, (pinned + hold - top) / hold)));
+            exitP.set(Math.min(1, Math.max(0, 1 - top / vh)));
+        };
+        const raf = requestAnimationFrame(update);
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
+    }, [exitP, revealP]);
+    const bandY = useTransform(exitP, (v) => `${(1 - v) * 100 - BAND_VH}vh`);
+    const bandOpacity = useTransform(exitP, [0, 0.12], [0, 1]);
 
     return (
         <section
             ref={sectionRef}
             id="about"
             className="relative flex flex-col lg:flex-row lg:min-h-screen w-full bg-transparent overflow-hidden"
+            // Clips the pinned photo below to this section's box, so it only shows while About is on screen.
+            style={{ clipPath: "inset(0)" }}
         >
             {/* Decorative background text */}
             <div className="absolute top-20 lg:top-32 left-0 w-full overflow-hidden leading-none opacity-[0.04] select-none pointer-events-none z-0">
@@ -136,18 +169,36 @@ export default function About() {
                     >
                         <RevealParagraphs
                             texts={[P1, P2]}
-                            progress={scrollYProgress}
+                            progress={revealP}
                             rangeStart={0}
-                            rangeEnd={0.65}
+                            rangeEnd={0.9}
                         />
                     </div>
                 </div>
             </motion.div>
 
-            {/* Desktop photo */}
+            {/*
+              Desktop photo: pinned to the screen in the same spot as the hero photo, and seen
+              only through this section (see clipPath above), so it stays put while the page scrolls.
+            */}
             <div className="hidden lg:block relative" style={{ width: "50vw", flexShrink: 0 }}>
-                <div className="absolute inset-0">
+                <div className="fixed top-0 right-0 h-screen pointer-events-none overflow-hidden" style={{ width: "50%" }}>
                     <Image src={PHOTO} alt="Muhammed Rinshad" fill className="object-contain object-bottom" priority />
+                    {/* Frosted band: no blur at its top, full blur at the bottom where the next section meets it */}
+                    <motion.div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0"
+                        style={{
+                            height: `${BAND_VH}vh`,
+                            y: bandY,
+                            opacity: bandOpacity,
+                            backdropFilter: "blur(6px)",
+                            WebkitBackdropFilter: "blur(6px)",
+                            background: "linear-gradient(to bottom, rgba(26,26,29,0) 0%, rgba(26,26,29,0.15) 100%)",
+                            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.7) 70%, #000 100%)",
+                            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.7) 70%, #000 100%)",
+                        }}
+                    />
                 </div>
             </div>
         </section>

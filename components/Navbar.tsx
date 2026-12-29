@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 
 const navItems = [
-    { name: "Work", href: "#work" },
+    { name: "Work", href: "#featured" },
     { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
     { name: "Contact", href: "#contact" },
 ];
 
@@ -15,7 +16,6 @@ export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [visible, setVisible] = useState(true);
     const lastScrollY = useRef(0);
-
     // Hide on scroll down, show on scroll up
     useEffect(() => {
         const onScroll = () => {
@@ -43,15 +43,14 @@ export default function Navbar() {
         <>
             {/* Wrapper — slides up/down as one unit */}
             <motion.div
-                className="fixed top-0 inset-x-0 z-[60]"
+                // Transparent bar. "difference" blending inverts the off-white text against whatever is
+                // behind it: black over the light hero, light over dark sections and the photo.
+                // It must sit on this outermost fixed layer to blend with the page underneath.
+                className="fixed top-0 inset-x-0 z-[60] mix-blend-difference"
                 animate={{ y: visible ? 0 : "-100%" }}
                 transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-                {/* Blur background */}
-                <div className="absolute inset-0 h-20 bg-charcoal/10 backdrop-blur-md border-b border-ivory/5" />
-
-                {/* Nav content */}
-                <nav className="relative mix-blend-difference text-ivory">
+                <nav className="relative text-ivory">
                     <div
                         className="w-full max-w-[100rem] mx-auto"
                         style={{
@@ -67,10 +66,10 @@ export default function Navbar() {
                                     <Link
                                         key={item.name}
                                         href={item.href}
-                                        className="cursor-target font-sans text-sm font-medium tracking-widest uppercase hover:text-gray-cool transition-colors relative group"
+                                        className="cursor-target font-sans text-sm font-medium tracking-widest uppercase hover:opacity-60 transition-opacity relative group"
                                     >
                                         {item.name}
-                                        <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gray-cool transition-all group-hover:w-full" />
+                                        <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-current transition-all group-hover:w-full" />
                                     </Link>
                                 ))}
                             </div>
@@ -78,21 +77,21 @@ export default function Navbar() {
                             {/* Mobile hamburger */}
                             <button
                                 onClick={() => setIsOpen(!isOpen)}
-                                className="md:hidden text-ivory hover:text-gray-cool focus:outline-none z-[60]"
+                                className="md:hidden hover:opacity-60 focus:outline-none z-[60]"
                             >
                                 <span className="sr-only">Toggle menu</span>
                                 <div className="flex flex-col gap-1.5 items-end">
                                     <motion.span
                                         animate={isOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-                                        className="w-8 h-0.5 bg-ivory block origin-center"
+                                        className="w-8 h-0.5 bg-current block origin-center"
                                     />
                                     <motion.span
                                         animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                                        className="w-6 h-0.5 bg-ivory block"
+                                        className="w-6 h-0.5 bg-current block"
                                     />
                                     <motion.span
                                         animate={isOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-                                        className="w-8 h-0.5 bg-ivory block origin-center"
+                                        className="w-8 h-0.5 bg-current block origin-center"
                                     />
                                 </div>
                             </button>

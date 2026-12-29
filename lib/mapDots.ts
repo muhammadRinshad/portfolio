@@ -1,0 +1,4 @@
+// Generated from Natural Earth 1:50m land (public domain). Dotted map of the Arabian Sea region.
+// Grid: 65 x 53 cells, 0.5° step, lon 50..82, lat 30..4 (rows top to bottom).
+export const MAP_GRID = { lon0: 50, lon1: 82, lat0: 4, lat1: 30, step: 0.5, cols: 65, rows: 53 };
+export const MAP_BITS = "f_________-f_________8__________4__________x__________gf_________AfP________AAP________AAf_______9AEH__f_____AYAAA_____8B4AAA_____9_4AAB_______-AAA_______-AAA7______-AAAf______8AAB-______wAAB9______AAABz_____-AAAAH_____wAAAAP_____gAAAAf_____AAAAA_____4AAAAB_____gAAAAB____8AAAAAD____gAAAAAH___4AAAAAAP___gAAAAAAP_-eAAAAAAAf_wgAAAAAAAf_gAAAAAAAA__AAAAAAAAA_-AAAAAAAAB_8AAAAAAAAD_4AMAAAAAAH_wAAAAAAAAH_BwAAAAAAAH-DgAAAAAAAP8HAAAAAAAAP4MAAAAAAAAfgYAAAAAAAA-IwAAAAAAAA4xAAAAAAAABxwAAAAAAAAADwAAAAAAAAAHgAAAAAAAAAPAAAAAAAAAAeAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";

@@ -1,125 +1,76 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import WordTargetInit from "@/components/WordTargetInit";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import About, { ABOUT_HOLD_VH } from "@/components/About";
 import Education from "@/components/Education";
 import Experience from "@/components/Experience";
 import TechStack from "@/components/TechStack";
+import FeaturedProject from "@/components/FeaturedProject";
 import Work from "@/components/Work";
 import Footer from "@/components/Footer";
 import ProfilePhoto from "@/components/ProfilePhoto";
 import ChatBot from "@/components/ChatBot";
+import StickyUnder from "@/components/StickyUnder";
+import { motion } from "framer-motion";
 
 const TargetCursor = dynamic(() => import("@/components/TargetCursor"), { ssr: false });
 
 export default function Home() {
-  const [entered, setEntered] = useState(false);
-  const hasLeftHero = useRef(false);
-
-  const enter = () => {
-    hasLeftHero.current = true;
-    setEntered(true);
-  };
-
-  const returnToHero = () => {
-    window.scrollTo(0, 0);
-    setEntered(false);
-  };
-
-  useEffect(() => {
-    if (!entered) return;
-
-    const onWheel = (e: WheelEvent) => {
-      if (e.deltaY < -30 && window.scrollY < 10) returnToHero();
-    };
-    let ty = 0;
-    const onTouchStart = (e: TouchEvent) => { ty = e.touches[0].clientY; };
-    const onTouchEnd = (e: TouchEvent) => {
-      if (e.changedTouches[0].clientY - ty > 40 && window.scrollY < 10) returnToHero();
-    };
-
-    window.addEventListener("wheel", onWheel, { passive: true });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchend", onTouchEnd);
-    };
-  }, [entered]);
-
   return (
-    <main className="min-h-screen selection:bg-gray-cool selection:text-ivory relative overflow-x-hidden">
+    <main className="min-h-screen selection:bg-gray-cool selection:text-ivory relative overflow-x-clip">
+      <WordTargetInit />
+      <TargetCursor
+        targetSelector=".cursor-target, a, button"
+        spinDuration={2}
+        hideDefaultCursor={true}
+        parallaxOn={true}
+      />
+      <Navbar />
 
-      {/* Desktop photo — fixed outside hero so it stays in place while hero slides up */}
-      <AnimatePresence>
-        {!entered && (
-          <motion.div
-            key="fixed-photo"
-            className="fixed top-0 right-0 h-screen hidden lg:block cursor-pointer select-none"
-            style={{ width: "50%", zIndex: 55 }}
-            onClick={enter}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.5, delay: 0.6 } }}
-            transition={{ duration: 1, delay: 0.15 }}
-          >
-            <ProfilePhoto objectPosition="bottom" priority />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/*
+        Desktop photo: pinned to the right half of the screen. It stays exactly where it is
+        while the hero scrolls away, and the sections below slide up over it (they sit above it).
+      */}
+      <motion.div
+        className="fixed top-0 right-0 h-screen hidden lg:block select-none"
+        style={{ width: "50%", zIndex: 1 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 0.15 }}
+      >
+        <ProfilePhoto objectPosition="bottom" priority />
+      </motion.div>
 
-      {entered && (
-        <>
-          <WordTargetInit />
-          <TargetCursor
-            targetSelector=".cursor-target, a, button"
-            spinDuration={2}
-            hideDefaultCursor={true}
-            parallaxOn={true}
-          />
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            <Navbar />
-          </motion.div>
-          <div className="text-ivory" style={{ background: "var(--color-charcoal)" }}>
-            <About />
-            <Education />
-            <Experience />
-            <TechStack />
-            <Work />
-            <Footer />
-          </div>
-        </>
-      )}
-
-      {/* Always mounted so chat history survives going back to hero */}
-      <div style={{ display: entered ? "block" : "none" }}>
-        <ChatBot />
+      <div className="relative" style={{ zIndex: 0 }}>
+        <Hero />
       </div>
 
-      <AnimatePresence>
-        {!entered && (
-          <motion.div
-            key="hero-overlay"
-            className="fixed inset-0 z-50"
-            initial={hasLeftHero.current ? { y: "-100%" } : false}
-            animate={{ y: 0 }}
-            exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <Hero onEnter={enter} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="relative text-ivory" style={{ zIndex: 2, background: "var(--color-charcoal)" }}>
+        {/* Stack: About holds still while Main Project slides up over it (like Experience over Work) */}
+        <div className="relative">
+          <StickyUnder>
+            <About />
+          </StickyUnder>
+          {/* Hold: About stays put for this much scrolling while its paragraph reveals */}
+          <div aria-hidden="true" style={{ height: `${ABOUT_HOLD_VH}vh` }} />
+          <div className="relative" style={{ zIndex: 1, boxShadow: "0 -30px 60px rgba(0,0,0,0.35)" }}>
+            <FeaturedProject />
+          </div>
+        </div>
+        <Work />
+        {/* Sits above Work's fixed panel (z-20) so it slides over it, like the footer does */}
+        <div className="relative" style={{ zIndex: 25, background: "var(--color-charcoal)" }}>
+          <Experience />
+          <TechStack />
+          <Education />
+        </div>
+        <Footer />
+      </div>
+
+      <ChatBot />
     </main>
   );
 }

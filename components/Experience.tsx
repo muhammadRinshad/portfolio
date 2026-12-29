@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 const experiences = [
     {
         id: 1,
-        role: "Freelance Full-Stack Developer",
-        company: "Independent",
-        period: "2024 – Present",
-        type: "Freelance",
+        role: "Full-Stack Developer",
+        company: "Haris & Co Academy, Calicut",
+        period: "Feb 2026 – Present",
+        type: "In-house",
         description:
-            "Designed and developed full-stack web applications for clients. Delivered educational platforms, branding pages for Haris & Co Academy schools, and e-commerce solutions using Next.js and the MERN stack.",
+            "In-house developer at HACA. I build and maintain the academy's public website, with SEO-focused school and campaign pages, plus the internal tools behind it: an admin panel where the team manages content without touching code, an HR portal for hiring, and lead management.",
         skills: ["Next.js", "React", "Node.js", "MongoDB", "Framer Motion", "TypeScript"],
     },
     {
