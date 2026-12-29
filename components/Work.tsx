@@ -40,6 +40,15 @@ const projects = [
     },
 ];
 
+/* Scroll-driven slide + progress bar. Kept here (not in globals.css) so the CSS build can't drop it.
+   The effect below adds these classes where supported and sets --work-x and animation-range. */
+const WORK_CSS = `
+.work-slide { animation: work-slide linear both; animation-timeline: --work; }
+.work-bar { animation: work-bar linear both; animation-timeline: --work; }
+@keyframes work-slide { from { transform: translate3d(0,0,0); } to { transform: translate3d(var(--work-x,0px),0,0); } }
+@keyframes work-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+`;
+
 export default function Work() {
     const wrapperRef = useRef<HTMLDivElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
@@ -63,11 +72,27 @@ export default function Work() {
         let lastW = 0;
         let lastH = 0;
 
+        /*
+         * Where supported (Safari 26+, Chrome 115+), the sideways slide and the progress bar are
+         * CSS scroll-driven animations tied to this wrapper's scroll position. The browser runs
+         * them in step with scrolling, so they stay smooth on phones, where scroll events arrive
+         * late during momentum scrolling. Elsewhere the scroll listener below moves them.
+         */
+        const native = typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
+        const bar = barRef.current;
+        if (native) {
+            wrapper.style.setProperty("view-timeline-name", "--work");
+            track.classList.add("work-slide");
+            bar?.classList.add("work-bar");
+        }
+
         const update = () => {
             const scrolled = -wrapper.getBoundingClientRect().top;
             const hP = maxTranslate > 0 ? Math.max(0, Math.min(1, scrolled / maxTranslate)) : 0;
-            track.style.transform = `translate3d(${-hP * maxTranslate}px,0,0)`;
-            if (barRef.current) barRef.current.style.transform = `scaleX(${hP})`;
+            if (!native) {
+                track.style.transform = `translate3d(${-hP * maxTranslate}px,0,0)`;
+                if (bar) bar.style.transform = `scaleX(${hP})`;
+            }
             if (counterRef.current) {
                 const idx = Math.min(projects.length - 1, Math.floor(hP * projects.length));
                 counterRef.current.textContent = `0${idx + 1} / 0${projects.length}`;
@@ -82,9 +107,15 @@ export default function Work() {
             if (w === lastW && Math.abs(h - lastH) < 160) return update();
             lastW = w;
             lastH = h;
-            track.style.transform = "translate3d(0,0,0)";
             maxTranslate = Math.max(0, track.scrollWidth - w);
             wrapper.style.height = `calc(200svh + ${maxTranslate}px)`;
+            if (native) {
+                // Slide from when the wrapper's top reaches the screen top, for maxTranslate px.
+                const range = `contain 0px contain ${maxTranslate}px`;
+                track.style.setProperty("--work-x", `${-maxTranslate}px`);
+                track.style.setProperty("animation-range", range);
+                bar?.style.setProperty("animation-range", range);
+            }
             update();
         };
 
@@ -99,6 +130,7 @@ export default function Work() {
 
     return (
         <section id="work">
+            <style dangerouslySetInnerHTML={{ __html: WORK_CSS }} />
             <div ref={wrapperRef} style={{ height: "200svh" }}>
                 <div
                     className="sticky top-0"
