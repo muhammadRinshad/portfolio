@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import ProfilePhoto from "@/components/ProfilePhoto";
 import ChatBot from "@/components/ChatBot";
 import StickyUnder from "@/components/StickyUnder";
+import Intro from "@/components/Intro";
 import { motion } from "framer-motion";
 
 const TargetCursor = dynamic(() => import("@/components/TargetCursor"), { ssr: false });
@@ -21,6 +22,7 @@ const TargetCursor = dynamic(() => import("@/components/TargetCursor"), { ssr: f
 export default function Home() {
   return (
     <main className="min-h-screen selection:bg-gray-cool selection:text-ivory relative overflow-x-clip">
+      <Intro />
       <WordTargetInit />
       <TargetCursor
         targetSelector=".cursor-target, a, button"

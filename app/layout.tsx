@@ -37,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased bg-charcoal-dark text-ivory selection:bg-gray-cool selection:text-ivory">
         {children}
       </body>

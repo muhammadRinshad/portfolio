@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useRef, useCallback } from "react";
 
-const CARTOON  = "/me%203.webp";
-const REAL     = "/me%20cartoon%203.webp";
+// Shown normally: the cartoon. Revealed in a circle under the cursor: the real photo.
+const BASE     = "/me%20cartoon%203.webp";
+const REVEAL   = "/me%203.webp";
 const RADIUS   = 85; // px — size of the reveal circle
 
 export default function ProfilePhoto({
@@ -51,9 +52,9 @@ export default function ProfilePhoto({
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
-      {/* Cartoon — always visible underneath */}
+      {/* Base image — always visible underneath */}
       <Image
-        src={CARTOON}
+        src={BASE}
         alt="Muhammed Rinshad"
         fill
         className="object-contain"
@@ -61,14 +62,14 @@ export default function ProfilePhoto({
         priority={priority}
       />
 
-      {/* Real photo — clipped to follow the cursor */}
+      {/* Reveal image — clipped to a circle that follows the cursor */}
       <div
         ref={revealRef}
         className="absolute inset-0"
         style={{ clipPath: "circle(0px at 50% 50%)" }}
       >
         <Image
-          src={REAL}
+          src={REVEAL}
           alt=""
           fill
           className="object-contain"
