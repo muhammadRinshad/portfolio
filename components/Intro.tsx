@@ -221,7 +221,7 @@ export default function Intro() {
                         className="absolute left-0 right-0 text-center font-mono text-[10px] sm:text-xs tracking-[0.35em] uppercase text-gray-cool"
                         style={{ opacity: 0, top: "40%" }}
                     >
-                        MERN Stack Developer
+                        Hi, I&apos;m
                     </span>
                     <h1
                         ref={nameRef}

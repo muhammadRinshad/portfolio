@@ -2,26 +2,27 @@
 
 import { motion } from "framer-motion";
 
-const experiences = [
+const experiences: { id: number; role: string; company: string; period: string; description: string; points?: string[] }[] = [
     {
         id: 1,
         role: "Full-Stack Developer",
-        company: "Haris & Co Academy, Calicut",
-        period: "Feb 2026 – Present",
-        type: "In-house",
-        description:
-            "In-house developer at HACA. I build and maintain the academy's public website, with SEO-focused school and campaign pages, plus the internal tools behind it: an admin panel where the team manages content without touching code, an HR portal for hiring, and lead management.",
-        skills: ["Next.js", "React", "Node.js", "MongoDB", "Framer Motion", "TypeScript"],
+        company: "HACA, Calicut",
+        period: "February 2026 – January 2027",
+        description: "Developing and maintaining the academy's public website and internal platforms.",
+        points: [
+            "Website and landing page development.",
+            "Admin CMS development.",
+            "HR portal development.",
+            "Lead management and data synchronisation.",
+            "Website metadata and structured data implementation.",
+        ],
     },
     {
         id: 2,
         role: "MERN Stack Trainee",
-        company: "Haris & Co Academy, Calicut",
-        period: "Jun 2025 – Jan 2026",
-        type: "Training",
-        description:
-            "Intensive full-stack training covering the complete MERN stack. Built real-world projects including a social media app, music playlist app, and shopping cart app from scratch.",
-        skills: ["MongoDB", "Express.js", "React", "Node.js", "REST APIs"],
+        company: "HACA, Calicut",
+        period: "June 2025 – January 2026",
+        description: "Practical training in full-stack development, with projects involving social media, music streaming and e-commerce functionality.",
     },
 ];
 
@@ -49,16 +50,16 @@ export default function Experience() {
                         <div className="flex items-center gap-4 mb-4">
                             <div className="h-[1px] w-10 bg-gray-cool" />
                             <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
-                                Career
+                                Professional Experience
                             </span>
                         </div>
                         <h2
-                            className="font-display font-black text-ivory leading-none"
+                            className="font-display font-black text-ivory leading-none uppercase"
                             style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.5rem)" }}
                         >
-                            MY
+                            What I&apos;ve Learned
                             <br />
-                            <span className="text-gray-cool opacity-50">EXPERIENCE</span>
+                            <span className="text-gray-cool opacity-50">and Worked With</span>
                         </h2>
                     </div>
                 </motion.div>
@@ -105,18 +106,16 @@ export default function Experience() {
                                     {item.description}
                                 </p>
 
-                                {/* Skill pills */}
-                                <div className="flex flex-wrap gap-2">
-                                    {item.skills.map((skill) => (
-                                        <span
-                                            key={skill}
-                                            className="font-mono text-[10px] tracking-wider uppercase text-ivory/40 border px-4 py-1.5 rounded-full"
-                                            style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" }}
-                                        >
-                                            {skill}
-                                        </span>
-                                    ))}
-                                </div>
+                                {item.points && (
+                                    <ul className="flex flex-col gap-2">
+                                        {item.points.map((pt) => (
+                                            <li key={pt} className="flex gap-3 text-sm text-gray-lighter leading-relaxed">
+                                                <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-gray-cool" />
+                                                {pt}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
                             </div>
                         </motion.div>
                     ))}

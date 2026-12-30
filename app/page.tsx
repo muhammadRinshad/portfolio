@@ -15,6 +15,7 @@ import ProfilePhoto from "@/components/ProfilePhoto";
 import ChatBot from "@/components/ChatBot";
 import StickyUnder from "@/components/StickyUnder";
 import Intro from "@/components/Intro";
+import Highlights from "@/components/Highlights";
 import { motion } from "framer-motion";
 
 const TargetCursor = dynamic(() => import("@/components/TargetCursor"), { ssr: false });
@@ -51,23 +52,24 @@ export default function Home() {
       </div>
 
       <div className="relative text-ivory" style={{ zIndex: 2, background: "var(--color-charcoal)" }}>
-        {/* Stack: About holds still while Main Project slides up over it (like Experience over Work) */}
+        <Highlights />
+        {/* Stack: About holds still while Tools & Skills slides up over it (like Education over Work) */}
         <div className="relative">
           <StickyUnder>
             <About />
           </StickyUnder>
           {/* Hold: About stays put for this much scrolling while its paragraph reveals */}
           <div aria-hidden="true" style={{ height: `${ABOUT_HOLD_VH}vh` }} />
-          <div className="relative" style={{ zIndex: 1, boxShadow: "0 -30px 60px rgba(0,0,0,0.35)" }}>
-            <FeaturedProject />
+          <div className="relative" style={{ zIndex: 1, background: "var(--color-charcoal)", boxShadow: "0 -30px 60px rgba(0,0,0,0.35)" }}>
+            <TechStack />
           </div>
         </div>
+        <FeaturedProject />
         <Work />
         {/* Pulled up one screen: slides over Work's pinned panel (z-20), like a stack */}
         <div className="relative" style={{ zIndex: 25, background: "var(--color-charcoal)", marginTop: "-100svh" }}>
-          <Experience />
-          <TechStack />
           <Education />
+          <Experience />
         </div>
         <Footer />
       </div>

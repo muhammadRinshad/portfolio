@@ -31,15 +31,15 @@ export default function PageExplorer() {
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, ease }}
                         />
-                        <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">Index</span>
+                        <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">{total} public pages</span>
                     </div>
-                    <h4 className="font-display font-black text-ivory leading-[1.02]" style={{ fontSize: "clamp(2.2rem, 4.2vw, 4rem)" }}>
-                        <MaskWords text="73+ pages" />
+                    <h4 className="font-display font-black text-ivory leading-[1.02] uppercase" style={{ fontSize: "clamp(2.2rem, 4.2vw, 4rem)" }}>
+                        <MaskWords text="Website" />
                         <br />
-                        <MaskWords text="I built" delay={0.1} className="text-gray-cool opacity-50" />
+                        <MaskWords text="Index" delay={0.1} className="text-gray-cool opacity-50" />
                     </h4>
                     <p className="text-gray-lighter mt-5 text-sm sm:text-base" style={{ maxWidth: "52ch" }}>
-                        {total} public pages below. Open any of them on the live site.
+                        A closer look at the public pages developed for HACA, including its main website, school sections, course pages, success stories and SEO landing pages.
                     </p>
                 </div>
 
@@ -110,7 +110,7 @@ export default function PageExplorer() {
                     className="cursor-target group mt-8 inline-flex items-center gap-3 font-mono text-xs tracking-widest uppercase text-ivory/60 hover:text-ivory transition-colors"
                 >
                     <span className="h-[1px] w-8 bg-current transition-all duration-500 group-hover:w-12" />
-                    {open ? "Show less" : `Show all ${group.pages.length}`}
+                    {open ? "Show less" : "Explore All Pages →"}
                 </button>
             )}
         </div>

@@ -58,17 +58,21 @@ export default function Footer() {
                     <div className="flex items-center gap-4 mb-4">
                         <div className="h-[1px] w-10 bg-gray-cool" />
                         <span className="font-mono text-[10px] tracking-widest uppercase text-gray-cool">
-                            Contact
+                            Let&apos;s Connect
                         </span>
                     </div>
                     <h2
-                        className="font-display font-black text-ivory leading-none"
-                        style={{ fontSize: "clamp(2.6rem, 6vw, 6rem)" }}
+                        className="font-display font-black text-ivory leading-none uppercase"
+                        style={{ fontSize: "clamp(1.75rem, 5.2vw, 5.4rem)" }}
                     >
-                        LET&apos;S WORK
+                        Have a project or
                         <br />
-                        <span className="text-gray-cool opacity-50">TOGETHER</span>
+                        <span className="text-gray-cool opacity-50">opportunity in mind?</span>
                     </h2>
+                    <div className="text-gray-lighter leading-relaxed mt-8 space-y-2" style={{ maxWidth: "58ch", fontSize: "clamp(0.95rem, 1.3vw, 1.1rem)" }}>
+                        <p>I&apos;m open to development opportunities, collaborations and conversations about interesting projects.</p>
+                        <p>Feel free to reach out. I&apos;d be happy to hear from you.</p>
+                    </div>
                 </motion.div>
 
                 {/* Contact info */}
@@ -83,7 +87,7 @@ export default function Footer() {
                     {/* Email */}
                     <div>
                         <p className="font-mono text-xs tracking-widest uppercase text-gray-cool mb-4">
-                            Email
+                            Send Me an Email
                         </p>
                         <a
                             href="mailto:muhammadrinshad13@gmail.com"
@@ -100,7 +104,7 @@ export default function Footer() {
                     {/* Phone */}
                     <div>
                         <p className="font-mono text-xs tracking-widest uppercase text-gray-cool mb-4">
-                            Phone
+                            Call Me at
                         </p>
                         <a
                             href="tel:+916282805682"
@@ -114,10 +118,10 @@ export default function Footer() {
                     {/* Location + socials */}
                     <div>
                         <p className="font-mono text-xs tracking-widest uppercase text-gray-cool mb-4">
-                            Based In
+                            Location
                         </p>
                         <p className="text-ivory font-medium mb-8" style={{ fontSize: "clamp(0.95rem, 1.3vw, 1.15rem)" }}>
-                            Malappuram, Kerala, India
+                            Kerala, India
                         </p>
                         <div className="flex items-center gap-4">
                             {socials.map((s) => (

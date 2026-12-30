@@ -5,19 +5,15 @@ import { motion } from "framer-motion";
 const education = [
     {
         id: 1,
-        degree: "MERN Stack Development",
-        institution: "Harris and Co Academy, Calicut, Kerala",
-        period: "Jun 2025 – Jan 2026",
-        description:
-            "Intensive training on full-stack development using MongoDB, Express.js, React, and Node.js.",
+        degree: "Bachelor of Computer Applications (BCA)",
+        institution: "Nasra College of Arts and Science",
+        period: "2022 – 2025",
     },
     {
         id: 2,
-        degree: "Bachelor of Computer Applications (BCA)",
-        institution: "Nasra College of Arts and Science, Kerala",
-        period: "2022 – 2025",
-        description:
-            "Degree covering programming, algorithms, database management, and software engineering principles.",
+        degree: "MERN Stack Development",
+        institution: "HACA",
+        period: "2025 – 2026",
     },
 ];
 
@@ -45,16 +41,16 @@ export default function Education() {
                         <div className="flex items-center gap-4 mb-4">
                             <div className="h-[1px] w-10 bg-gray-cool" />
                             <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
-                                Academic Background
+                                Education
                             </span>
                         </div>
                         <h2
-                            className="font-display font-black text-ivory leading-none"
+                            className="font-display font-black text-ivory leading-none uppercase"
                             style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.5rem)" }}
                         >
-                            MY
+                            Academic Background
                             <br />
-                            <span className="text-gray-cool opacity-50">EDUCATION</span>
+                            <span className="text-gray-cool opacity-50">&amp; Technical Training</span>
                         </h2>
                     </div>
                 </motion.div>
@@ -90,15 +86,8 @@ export default function Education() {
                                 <p className="font-mono text-[10px] tracking-wider text-ivory/30 uppercase lg:hidden" style={{ marginBottom: "0.4rem" }}>
                                     {item.period}
                                 </p>
-                                <p className="font-mono text-xs tracking-wider text-gray-cool uppercase" style={{ marginBottom: "0.75rem" }}>
+                                <p className="font-mono text-xs tracking-wider text-gray-cool uppercase">
                                     {item.institution}
-                                </p>
-                                <div
-                                    className="w-8"
-                                    style={{ height: "1px", background: "rgba(255,255,255,0.12)", marginBottom: "0.75rem" }}
-                                />
-                                <p className="text-gray-lighter text-sm leading-relaxed max-w-xl">
-                                    {item.description}
                                 </p>
                             </div>
                         </motion.div>

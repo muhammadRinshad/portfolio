@@ -6,35 +6,35 @@ const projects = [
     {
         id: 2,
         title: "Marketing School",
-        category: "Academy Branding Page · Next.js",
+        description: "A dedicated academy website section developed using Next.js.",
         image: "/projects/marketing%20school%20banner.webp",
         url: "https://www.harisandcoacademy.com/marketing-school",
     },
     {
         id: 3,
         title: "Design School",
-        category: "Academy Branding Page · Next.js",
+        description: "A school website section presenting design programmes and related information.",
         image: "/projects/design%20school%20banner.webp",
         url: "https://www.harisandcoacademy.com/design-school",
     },
     {
         id: 4,
         title: "Tech School",
-        category: "Academy Branding Page · Next.js",
+        description: "A dedicated website section for the academy's technology division.",
         image: "/projects/tech%20school%20banner.webp",
         url: "https://www.harisandcoacademy.com/tech-school",
     },
     {
         id: 5,
         title: "Music Playlist App",
-        category: "MERN Stack · Audio Streaming",
+        description: "A MERN Stack application built around music playlists and audio streaming.",
         image: "/projects/music%20play.webp",
         url: "https://musicplaylistfrontend.vercel.app/",
     },
     {
         id: 6,
         title: "Shopping Cart App",
-        category: "React · E-Commerce",
+        description: "A React-based e-commerce application with product browsing and cart functionality.",
         image: "/projects/shoping%20cart.webp",
         url: "https://shopping-cart-pzoa.vercel.app/",
     },
@@ -149,17 +149,24 @@ export default function Work() {
                         <div className="flex items-center gap-4 mb-3">
                             <div className="h-[1px] w-8 bg-gray-cool" />
                             <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
-                                More Work
+                                Other projects
                             </span>
                         </div>
                         <h2
                             className="font-display font-black text-ivory leading-none"
                             style={{ fontSize: "clamp(1.8rem, 4vw, 3.8rem)" }}
                         >
-                            MORE
+                            MORE OF
                             <br />
-                            <span className="text-gray-cool opacity-40">PROJECTS</span>
+                            <span className="text-gray-cool opacity-40">MY WORK</span>
                         </h2>
+                        {/* Intro: hidden on short phone screens so it never runs into the cards */}
+                        <p
+                            className="hidden [@media(min-height:740px)]:block text-gray-lighter text-sm leading-relaxed mt-4"
+                            style={{ maxWidth: "min(34ch, 34vw)", minWidth: "min(30ch, 85vw)" }}
+                        >
+                            Alongside the main HACA platform, I&apos;ve built smaller projects to explore different aspects of web development, from website interfaces to application functionality.
+                        </p>
                     </div>
 
                     {/* Cards track */}
@@ -234,15 +241,21 @@ export default function Work() {
                                 </div>
 
                                 <div className="absolute bottom-7 left-7 right-7">
-                                    <span className="font-mono text-[11px] sm:text-xs text-ivory/50 tracking-widest uppercase mb-2 block">
-                                        {project.category}
-                                    </span>
                                     <h3
                                         className="font-display font-bold text-ivory leading-tight"
                                         style={{ fontSize: "clamp(1.2rem, 2.8vw, 2.2rem)" }}
                                     >
                                         {project.title}
                                     </h3>
+                                    <p className="text-ivory/70 text-xs sm:text-sm leading-relaxed mt-2" style={{ maxWidth: "44ch" }}>
+                                        {project.description}
+                                    </p>
+                                    <span className="inline-flex items-center gap-2 mt-4 rounded-full bg-ivory text-charcoal font-semibold text-xs px-5 py-2.5 transition-transform duration-300 group-hover:-translate-y-0.5">
+                                        View Project
+                                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                                        </svg>
+                                    </span>
                                 </div>
                             </a>
                         ))}

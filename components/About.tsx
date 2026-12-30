@@ -9,8 +9,8 @@ const PHOTO = "/me%20cartoon%203.webp";
 export const ABOUT_HOLD_VH = 90;
 const BAND_VH = 16; // height of the blur band on the photo, in screen heights (vh)
 
-const P1 = "MERN Stack Developer with a BCA degree and strong hands-on experience in building full-stack web applications using MongoDB, Express, React, and Node.js.";
-const P2 = "Developed a complete social media application and multiple mini-projects. Built and deployed live landing pages using Next.js, TypeScript, and Framer Motion. A proactive team player with leadership skills and a passion for building scalable web solutions.";
+const P1 = "I'm a BCA graduate and MERN Stack Developer with hands-on experience building full-stack web applications. I work across frontend development, backend functionality and database management, using technologies like React, Next.js, Node.js and MongoDB.";
+const P2 = "I've built everything from a social media application to a multi-page academy website with its own admin panel and HR portal. I enjoy understanding how a product needs to work and finding practical ways to build it.";
 
 /*
  * Renders multiple paragraphs as one continuous letter-by-letter reveal.
@@ -84,7 +84,7 @@ export default function About() {
     /*
      * Both effects follow the top edge of the next section (Main Project), because this
      * section is pinned: once it reaches its place it holds for ABOUT_HOLD_VH of scrolling
-     * (a spacer in page.tsx), then Main Project slides up over it.
+     * (a spacer in page.tsx), then Tools & Skills slides up over it.
      *
      * revealP: the paragraph reveals letter by letter during the hold, i.e. while that edge
      *   moves from (screen height + hold) up to the bottom of the screen.
@@ -97,7 +97,7 @@ export default function About() {
     const exitP = useMotionValue(0);
     useEffect(() => {
         const update = () => {
-            const next = document.getElementById("featured");
+            const next = document.getElementById("techstack");
             if (!next) return;
             const top = next.getBoundingClientRect().top;
             const vh = window.innerHeight;
@@ -145,15 +145,15 @@ export default function About() {
             >
                 <div className="w-full max-w-[520px]">
                     <span className="text-gray-cool font-mono text-sm tracking-widest uppercase mb-4 block">
-                        Who I Am
+                        A little about me
                     </span>
 
                     <h2
                         className="font-display font-bold leading-tight mb-6 sm:mb-8"
-                        style={{ fontSize: "clamp(2rem, 3.6vw, 3.75rem)" }}
+                        style={{ fontSize: "clamp(1.75rem, 3vw, 3.1rem)" }}
                     >
-                        Creative <br />
-                        <span className="text-gray-cool italic font-serif">MERN Stack Developer</span>
+                        I build websites, applications{" "}
+                        <span className="text-gray-cool italic font-serif">and the systems that make them work</span>
                     </h2>
 
                     <div
@@ -167,6 +167,16 @@ export default function About() {
                             rangeEnd={0.9}
                         />
                     </div>
+
+                    <a
+                        href="#featured"
+                        className="cursor-target group inline-flex items-center gap-3 rounded-full bg-ivory text-charcoal font-semibold text-sm px-7 py-3.5 mt-8 sm:mt-10 hover:bg-white transition-colors"
+                    >
+                        Explore My Work
+                        <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </a>
                 </div>
             </motion.div>
 

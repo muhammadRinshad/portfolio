@@ -26,7 +26,7 @@ export default function Hero() {
                     transition={{ duration: 0.7 }}
                     className="font-mono text-[10px] sm:text-xs tracking-[0.28em] text-gray-400 uppercase mb-5 block"
                 >
-                    MERN Stack Developer
+                    Hi, I&apos;m
                 </motion.span>
 
                 <motion.div
@@ -39,6 +39,16 @@ export default function Hero() {
                         heroRef={heroRef}
                     />
                 </motion.div>
+
+                <motion.p
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.3 }}
+                    className="font-display font-medium text-gray-500 mt-5"
+                    style={{ fontSize: "clamp(1.05rem, 1.8vw, 1.6rem)" }}
+                >
+                    MERN Stack Developer
+                </motion.p>
             </div>
 
             {/* Mobile photo — static image, no hover effect, hidden on desktop */}

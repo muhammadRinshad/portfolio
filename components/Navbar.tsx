@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 
 const navItems = [
-    { name: "Work", href: "#featured" },
     { name: "About", href: "#about" },
+    { name: "Skills", href: "#techstack" },
+    { name: "Work", href: "#featured" },
     { name: "Experience", href: "#experience" },
     { name: "Contact", href: "#contact" },
 ];
