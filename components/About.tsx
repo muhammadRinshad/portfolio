@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import EdgeBlur from "./EdgeBlur";
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { motion, useTransform, useMotionValue, MotionValue } from "framer-motion";
 
@@ -187,6 +188,8 @@ export default function About() {
             <div className="hidden lg:block relative" style={{ width: "50vw", flexShrink: 0 }}>
                 <div className="fixed top-0 right-0 h-screen pointer-events-none overflow-hidden" style={{ width: "50%" }}>
                     <Image src={PHOTO} alt="Muhammed Rinshad" fill className="object-contain object-bottom" priority />
+                    {/* Frosted band on the photo top, just under where Project highlights ends */}
+                    <EdgeBlur targetId="highlights" edge="bottom" placement="below" />
                     {/* Frosted band: no blur at its top, full blur at the bottom where the next section meets it */}
                     <motion.div
                         aria-hidden="true"

@@ -15,6 +15,12 @@ const education = [
         institution: "HACA",
         period: "2025 – 2026",
     },
+    {
+        id: 3,
+        degree: "Master of Computer Applications (MCA)",
+        institution: "Sacred Heart College, Thevara, Kochi",
+        period: "2026 – Present",
+    },
 ];
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];

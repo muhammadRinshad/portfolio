@@ -21,6 +21,7 @@ export default function Hero() {
                 {/* Mobile-only spacer — pushes text down on mobile, invisible on desktop */}
                 <div className="lg:hidden" style={{ height: "72px" }} />
                 <motion.span
+                    data-hero-label=""
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
@@ -41,6 +42,7 @@ export default function Hero() {
                 </motion.div>
 
                 <motion.p
+                    data-hero-role=""
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.3 }}

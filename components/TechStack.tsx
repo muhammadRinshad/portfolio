@@ -1,14 +1,16 @@
 "use client";
 
 import "./TechStack.css";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 function hexToRgba(hex: string, a: number) {
   const n = parseInt(hex.replace("#", ""), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
-type Category = "Frontend" | "Backend" | "Database" | "Tools";
+type Category = "All" | "Frontend" | "Backend" | "Database" | "Tools";
+const CATS: Category[] = ["All", "Frontend", "Backend", "Database", "Tools"];
 
 type Tech = { name: string; hex: string; category: Category; icon: React.ReactNode };
 
@@ -43,10 +45,12 @@ const sectionEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function TechCard({ tech, index }: { tech: Tech; index: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9, y: 14 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.4, delay: index * 0.04, ease: cardEase }}
+      layout
+      key={tech.name}
+      initial={{ opacity: 0, scale: 0.85, y: 16 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.85, y: 8 }}
+      transition={{ duration: 0.3, delay: index * 0.025, ease: cardEase }}
       className="ts-card cursor-target flex flex-col items-center justify-center gap-2.5 rounded-2xl cursor-default"
       style={{
         padding: "1.25rem 0.5rem",
@@ -65,69 +69,94 @@ function TechCard({ tech, index }: { tech: Tech; index: number }) {
   );
 }
 
-const GROUPS: { id: Category; label: string }[] = [
-  { id: "Frontend", label: "Frontend" },
-  { id: "Backend", label: "Backend" },
-  { id: "Database", label: "Database & Storage" },
-  { id: "Tools", label: "Tools" },
-];
-
 export default function TechStack() {
+  const [active, setActive] = useState<Category>("All");
+
+  const filtered = active === "All" ? techs : techs.filter((t) => t.category === active);
+  const counts = Object.fromEntries(
+    CATS.map((c) => [c, c === "All" ? techs.length : techs.filter((t) => t.category === c).length])
+  );
+
   return (
-    <section id="techstack" className="w-full" style={{ padding: "clamp(4rem, 8vw, 8rem) 0" }}>
+    <section id="techstack" className="py-16 sm:py-20 bg-transparent w-full">
       <div className="section-content">
 
-        {/* Header */}
+        {/* Header row — stacked on mobile, h2 left + filter right on desktop */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: sectionEase }}
-          style={{ marginBottom: "clamp(2.5rem, 5vw, 4rem)" }}
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+          style={{ marginBottom: "2.5rem" }}
         >
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-[1px] w-10 bg-gray-cool" />
-            <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
-              Tools &amp; Skills
-            </span>
+          {/* Left: label + heading */}
+          <div>
+            <div className="flex items-center gap-4 mb-4">
+              <div className="h-[1px] w-10 bg-gray-cool" />
+              <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
+                Tools &amp; Skills
+              </span>
+            </div>
+            <h2
+              className="font-display font-black text-ivory leading-none uppercase"
+              style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.5rem)" }}
+            >
+              Technologies
+              <br />
+              <span className="text-gray-cool opacity-50">I Work With</span>
+            </h2>
           </div>
-          <h2
-            className="font-display font-black text-ivory leading-none uppercase"
-            style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.5rem)" }}
-          >
-            Technologies
-            <br />
-            <span className="text-gray-cool opacity-50">I Work With</span>
-          </h2>
+
+          {/* Right: filter buttons */}
+          <div className="overflow-x-auto scrollbar-none">
+            <div className="flex gap-3 w-max">
+              {CATS.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActive(cat)}
+                  className="relative outline-none focus:outline-none shrink-0 font-mono text-xs tracking-wider uppercase rounded-full border border-ivory/10"
+                  style={{ padding: "0.6rem 1.5rem" }}
+                >
+                  {active === cat && (
+                    <motion.span
+                      layoutId="ts-pill"
+                      className="absolute inset-0 rounded-full bg-ivory"
+                      transition={{ type: "spring", stiffness: 380, damping: 35 }}
+                    />
+                  )}
+                  <span
+                    className="relative tabular-nums"
+                    style={{ zIndex: 1, color: active === cat ? "#1A1A1D" : "#6E7C7C" }}
+                  >
+                    {cat}
+                    <span style={{ marginLeft: "0.4rem", opacity: 0.4, fontSize: "10px" }}>{counts[cat]}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
         </motion.div>
 
-        {/* Groups */}
-        <div className="flex flex-col">
-          {GROUPS.map((g) => {
-            const items = techs.filter((t) => t.category === g.id);
-            return (
-              <div
-                key={g.id}
-                className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4 lg:gap-10 py-6 sm:py-8"
-                style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
-              >
-                <div className="flex lg:flex-col items-baseline lg:items-start justify-between gap-2">
-                  <h3 className="font-display font-bold text-ivory" style={{ fontSize: "clamp(1.05rem, 1.6vw, 1.3rem)" }}>
-                    {g.label}
-                  </h3>
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-ivory/30 tabular-nums">
-                    {String(items.length).padStart(2, "0")} tools
-                  </span>
-                </div>
-                <div className="grid gap-3 grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(100px,1fr))]">
-                  {items.map((tech, i) => (
-                    <TechCard key={tech.name} tech={tech} index={i} />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        {/* Card grid */}
+        <motion.div
+          layout
+          className="grid gap-3 grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(100px,1fr))]"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered.map((tech, i) => (
+              <TechCard key={tech.name} tech={tech} index={i} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Count hint */}
+        <motion.p
+          layout
+          className="font-mono text-[10px] tracking-widest uppercase text-gray-cool/40 mt-6 text-right"
+        >
+          {filtered.length} technologies
+        </motion.p>
       </div>
     </section>
   );

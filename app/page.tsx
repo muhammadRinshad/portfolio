@@ -16,6 +16,7 @@ import ChatBot from "@/components/ChatBot";
 import StickyUnder from "@/components/StickyUnder";
 import Intro from "@/components/Intro";
 import Highlights from "@/components/Highlights";
+import EdgeBlur from "@/components/EdgeBlur";
 import { motion } from "framer-motion";
 
 const TargetCursor = dynamic(() => import("@/components/TargetCursor"), { ssr: false });
@@ -45,6 +46,8 @@ export default function Home() {
         transition={{ duration: 1, delay: 0.15 }}
       >
         <ProfilePhoto objectPosition="bottom" priority />
+        {/* Frosted band on the photo bottom, just above where Project highlights slides over it */}
+        <EdgeBlur targetId="highlights" edge="top" placement="above" tint={false} />
       </motion.div>
 
       <div className="relative" style={{ zIndex: 0 }}>

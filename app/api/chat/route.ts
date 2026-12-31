@@ -11,6 +11,7 @@ LANGUAGE RULE (most important): Detect the language of the user's message and re
 
 About Rinshad (Muhammed Rinshad):
 - MERN Stack Developer with a BCA degree from Nasra College of Arts and Science, Kerala
+- Pursuing MCA (Master of Computer Applications) at Sacred Heart College, Thevara, Kochi (2026 – present)
 - Trained at Haris & Co Academy, Calicut (Jun 2025 – Jan 2026)
 - Based in Malappuram, Kerala, India
 - Skills: React, Next.js, Node.js, MongoDB, Express.js, TypeScript, Tailwind CSS, Framer Motion, REST APIs, JWT Auth, Git, Figma
