@@ -148,7 +148,7 @@ export default function Work() {
                         className="mt-[30px] flex w-max gap-4 px-5 will-change-transform lg:mt-10 lg:gap-10 lg:px-[max(60px,calc((100vw-1320px)/2))]"
                     >
                 {PROJECTS.map((p) => (
-                    <li key={p.name} data-reveal="" className="w-[260px] shrink-0 lg:w-[400px]">
+                    <li key={p.name} data-reveal="right" className="w-[260px] shrink-0 lg:w-[400px]">
                         <a href={p.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-6">
                             <div className="relative aspect-[300/260] overflow-hidden bg-panel lg:aspect-[480/408]">
                                 <ShimmerImage

@@ -32,14 +32,17 @@ export default function Experience() {
 
                 {/* On web, each bar's width shows how long the job lasted; the bars touch */}
                 <ol className="flex flex-col gap-[30px] lg:flex-row lg:gap-0">
-                    {JOBS.map((j) => (
+                    {JOBS.map((j, i) => (
                         <li
                             key={j.role}
-                            data-reveal=""
                             className="flex flex-col gap-6 lg:gap-8 lg:[width:var(--w)]"
                             style={{ "--w": `${(j.months / TOTAL) * 100}%` } as React.CSSProperties}
                         >
-                            <div className={`group relative flex h-[72px] items-center overflow-hidden px-6 lg:h-[120px] lg:px-8 ${j.latest ? "bg-brand" : "hatch bg-off [--hatch-alpha:0.3]"}`}>
+                            {/* bars draw in from the left, one after another like a timeline; then the text */}
+                            <div
+                                data-reveal="bar"
+                                data-reveal-delay={String(250 + i * 750)}
+                                className={`group relative flex h-[72px] items-center overflow-hidden px-6 lg:h-[120px] lg:px-8 ${j.latest ? "bg-brand" : "hatch bg-off [--hatch-alpha:0.3]"}`}>
                                 {!j.latest && (
                                     <span
                                         aria-hidden="true"
@@ -48,7 +51,7 @@ export default function Experience() {
                                 )}
                                 <span className="relative text-[16px] font-medium leading-6 tracking-[-0.01em] lg:text-[20px] lg:leading-7">{j.dates}</span>
                             </div>
-                            <div className="flex flex-col gap-3">
+                            <div data-reveal="" data-reveal-delay={String(250 + i * 750 + 550)} className="flex flex-col gap-3">
                                 <h3 className="text-[28px] font-medium leading-[34px] tracking-[-0.04em] lg:text-[40px] lg:leading-[48px]">{j.role}</h3>
                                 <p className="text-[16px] font-medium leading-[1.4] lg:text-[18px]">{j.place}</p>
                                 <p className={`text-[16px] leading-[26px] text-body-light lg:text-[18px] lg:leading-7 ${j.latest ? "lg:max-w-[640px]" : "lg:max-w-[448px]"}`}>

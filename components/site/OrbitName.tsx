@@ -4,16 +4,17 @@ import { useEffect, useMemo, useRef } from "react";
 
 /*
  * The hero name, with a live burst every so often: letter by letter (M, u, h…), each letter
- * shakes for a moment, then explodes into fine particles that spread a short way out, hang for a moment, and then settle back
+ * shakes for half a second, holds still for WAIT ms, then explodes (every other run it only shakes) into fine particles that spread a short way out, hang for a moment, and then settle back
  * into place, the letter fading back in as they land. Then it rests for GAP ms and plays again.
  * Dark particles with a few green glints; it stays close to the name.
  * Lighter on phones; off for reduced motion; paused while the hero is off screen.
  */
 
-const GAP = 15000; // rest between runs
+const GAP = 7000; // rest between runs
 const FIRST_DELAY = 5000; // after the intro hands over
-const STAGGER = 90; // ms between letters
-const SHAKE = 500; // ms a letter trembles before it bursts
+const STAGGER = 120; // ms between letters
+const SHAKE = 500; // ms a letter trembles
+const WAIT = 250; // ms it holds still after shaking, before it bursts
 const OUT = 420; // ms to burst out
 const HOLD = 110; // ms drifting at the widest point
 const BACK = 620; // ms to settle back
@@ -73,7 +74,7 @@ export default function OrbitName({
         let pts: Pt[] = [];
         let n = 0;
         let dpr = 1, W = 0, H = 0;
-        let runStart = -1, raf = 0, timer = 0, visible = true, destroyed = false;
+        let runStart = -1, raf = 0, timer = 0, burst = true, visible = true, destroyed = false;
 
         const setLetters = (o: string) => letterRefs.current.forEach((sp) => { if (sp) { sp.style.opacity = o; sp.style.transform = ""; } });
 
@@ -134,7 +135,8 @@ export default function OrbitName({
         };
 
         const LIFE = OUT + HOLD + BACK;
-        const END = () => SHAKE + (n - 1) * STAGGER + LIFE;
+        const LEAD = SHAKE + WAIT;
+        const END = () => LEAD + (n - 1) * STAGGER + (burst ? LIFE : 0); // shake-only runs end after the last shake
 
         const frame = (now: number) => {
             raf = 0;
@@ -144,8 +146,8 @@ export default function OrbitName({
             const ink = new Path2D(), green = new Path2D();
             const landed = new Array(n).fill(0); // 0..1, how settled each letter is at the end
             const size = phone ? 0.65 : 0.7;
-            for (const p of pts) {
-                const lt = t - SHAKE - p.g * STAGGER;
+            if (burst) for (const p of pts) {
+                const lt = t - LEAD - p.g * STAGGER;
                 if (lt <= 0 || lt >= LIFE) continue;
                 let k: number; // 0 = home, 1 = fully burst
                 if (lt < OUT) k = easeOut(lt / OUT);
@@ -167,13 +169,13 @@ export default function OrbitName({
             for (let g = 0; g < n; g++) {
                 const sp = letterRefs.current[g];
                 if (!sp) continue;
-                const lt = t - SHAKE - g * STAGGER;
-                if (lt > -SHAKE && lt <= 0) {
-                    const k = 1 + lt / SHAKE; // builds up toward the burst
+                const lt = t - LEAD - g * STAGGER;
+                if (lt > -LEAD && lt <= -WAIT) {
+                    const k = 1 + (lt + WAIT) / SHAKE; // builds up toward the burst
                     const amp = (phone ? 1.2 : 1.6) * k;
                     sp.style.transform = `translate(${((Math.random() - 0.5) * 2 * amp).toFixed(2)}px, ${((Math.random() - 0.5) * 2 * amp * 0.7).toFixed(2)}px) rotate(${((Math.random() - 0.5) * 3 * k).toFixed(2)}deg)`;
                 } else if (sp.style.transform) sp.style.transform = "";
-                sp.style.opacity = lt <= 0 || lt >= LIFE ? "1" : landed[g] > 0 ? landed[g].toFixed(2) : "0";
+                sp.style.opacity = !burst || lt <= 0 || lt >= LIFE ? "1" : landed[g] > 0 ? landed[g].toFixed(2) : "0";
             }
 
             if (t < END()) raf = requestAnimationFrame(frame);
@@ -184,6 +186,7 @@ export default function OrbitName({
             runStart = -1;
             setLetters("1");
             canvas.style.opacity = "0";
+            burst = !burst; // alternate: shake + burst, then shake only
             schedule(GAP);
         };
 

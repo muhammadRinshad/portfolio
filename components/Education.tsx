@@ -25,7 +25,7 @@ export default function Education() {
                     {COURSES.map((c) => (
                         <li
                             key={c.name}
-                            data-reveal=""
+                            data-reveal="left"
                             className={`group relative overflow-hidden transition-colors ${T} hover:bg-off`}
                         >
                             {/* On hover: diagonal lines fade in and a green line runs across the top */}

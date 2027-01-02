@@ -188,7 +188,7 @@ export default function FeaturedProject() {
                             </div>
                         </div>
 
-                        <div data-reveal="" className="relative order-2 aspect-[350/260] overflow-hidden bg-panel w-full lg:aspect-auto lg:h-[568px] lg:w-[537px] lg:shrink-0">
+                        <div data-reveal="wipe" className="relative order-2 aspect-[350/260] overflow-hidden bg-panel w-full lg:aspect-auto lg:h-[568px] lg:w-[537px] lg:shrink-0">
                             <ShimmerImage src="/design/haca.webp" alt="HACA logo on a blue background" fill sizes="(min-width: 1024px) 537px, 100vw" className="object-cover duration-500" />
                         </div>
                     </div>

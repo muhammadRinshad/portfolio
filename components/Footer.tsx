@@ -11,7 +11,7 @@ export default function Footer() {
         <footer id="contact" className="relative bg-ink text-off">
             <div className="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 py-[30px] lg:gap-20 lg:px-[60px] lg:pb-10 lg:pt-20">
                 <div className="flex flex-col gap-[30px] lg:flex-row lg:items-end lg:justify-between">
-                    <h2 data-reveal="" className="text-[36px] font-medium leading-[38px] tracking-[-0.04em] lg:text-[64px] lg:leading-[64px]">
+                    <h2 data-reveal="lines" className="text-[36px] font-medium leading-[38px] tracking-[-0.04em] lg:text-[64px] lg:leading-[64px]">
                         <span className="block">Have a project or</span>
                         <span className="block text-mute">opportunity in mind?</span>
                     </h2>
