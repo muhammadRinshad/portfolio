@@ -1,19 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import Link from "next/link";
-import { motion, useScroll, useTransform, useSpring, type MotionValue } from "framer-motion";
-import { haca } from "@/lib/haca";
-import { BRAND, ease, LiveDot, ArrowRight, ArrowUpRight, BrowserMock, Toast } from "@/components/haca/shared";
-import PageExplorer from "@/components/haca/PageExplorer";
-import { MaskWords, Spotlight, Magnetic, useMedia } from "@/components/haca/fx/effects";
+import { useEffect, useRef, useState } from "react";
+import ShimmerImage from "./site/ShimmerImage";
+import { AnimatePresence, motion } from "framer-motion";
+import { pageGroups, SITE } from "@/lib/haca";
+import { Chip, SquareButton, Tag } from "./site/ui";
 
-const line = "1px solid rgba(255,255,255,0.07)";
+const TECH = ["Next.js", "React", "Node.js", "MongoDB", "TypeScript"];
 
-const DATES = "February 2026 – January 2027";
-const SUMMARY =
-    "I developed and maintained HACA's public website and internal platforms. The project includes a multi-page marketing website, an admin CMS for content management and an HR portal for recruitment.";
-const STACK = ["Next.js", "React", "Node.js", "MongoDB", "TypeScript"];
 const WORKED_ON = [
     {
         title: "Public Website",
@@ -29,173 +23,183 @@ const WORKED_ON = [
     },
 ];
 
-function Kicker({ children }: { children: React.ReactNode }) {
+const SHOWN = 12; // names shown before "Explore all pages"
+const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
+
+function Accordion() {
+    const [open, setOpen] = useState(0);
     return (
-        <div className="flex items-center gap-4 mb-4">
-            <motion.div
-                className="h-[1px] w-10 bg-gray-cool origin-left"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, ease }}
-            />
-            <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">{children}</span>
+        <div className="flex w-full max-w-[783px] flex-col gap-2">
+            {WORKED_ON.map((item, i) => {
+                const isOpen = open === i;
+                return (
+                    <div key={item.title} className={`transition-colors duration-[400ms] ${isOpen ? "bg-off" : "bg-panel"}`}>
+                        <h4>
+                            <button
+                                type="button"
+                                aria-expanded={isOpen}
+                                aria-controls={`worked-${i}`}
+                                onClick={() => setOpen(isOpen ? -1 : i)}
+                                className="flex w-full items-center gap-4 p-5 text-left text-[24px] font-medium leading-8 tracking-[-0.02em] lg:px-8 lg:py-7 lg:text-[36px] lg:leading-[44px]"
+                            >
+                                <span className={`flex-1 transition-colors duration-[400ms] ${isOpen ? "text-ink" : "text-white"}`}>{item.title}</span>
+                                <span aria-hidden="true" className="text-brand">{isOpen ? "–" : "+"}</span>
+                            </button>
+                        </h4>
+                        <AnimatePresence initial={false}>
+                            {isOpen && (
+                                <motion.div
+                                    id={`worked-${i}`}
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: "auto", opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.4, ease: EASE_IN_OUT }}
+                                    className="overflow-hidden"
+                                >
+                                    <p className="px-5 pb-5 text-[16px] leading-6 text-ink lg:px-8 lg:pb-7 lg:text-[18px] lg:leading-7">{item.text}</p>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                );
+            })}
         </div>
     );
 }
 
-/** One "What I worked on" card. On wider screens the three fan out of a stack as they scroll in. */
-function WorkCard({ i, progress, fan, children }: { i: number; progress: MotionValue<number>; fan: boolean; children: React.ReactNode }) {
-    const off = 1 - i;
-    const x = useTransform(progress, [0, 1], fan ? [`${off * 104}%`, "0%"] : ["0%", "0%"]);
-    const rotate = useTransform(progress, [0, 1], fan ? [-off * 6, 0] : [0, 0]);
-    const y = useTransform(progress, [0, 1], fan ? [Math.abs(off) * 30 + 40, 0] : [0, 0]);
+function WebsiteIndex() {
+    const [tab, setTab] = useState(pageGroups[0].id);
+    // Desktop: the title + text block floats at the screen's vertical centre while the page list
+    // scrolls past, staying within this block (CSS sticky, offset by half its own height).
+    const introRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const el = introRef.current;
+        if (!el) return;
+        const set = () => el.style.setProperty("--intro-h", `${el.offsetHeight}px`);
+        set();
+        const ro = new ResizeObserver(set);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    const [all, setAll] = useState(false);
+    const group = pageGroups.find((g) => g.id === tab) ?? pageGroups[0];
+    const pages = all ? group.pages : group.pages.slice(0, SHOWN);
+
     return (
-        <motion.div style={{ x, rotate, y, zIndex: off === 0 ? 3 : 2 }} className="h-full">
-            {children}
-        </motion.div>
+        <div className="flex flex-col gap-[30px] lg:gap-10">
+            <div className="flex flex-col justify-between gap-[30px] lg:flex-row lg:gap-10">
+                <div ref={introRef} className="flex flex-col gap-[10px] lg:sticky lg:top-[calc(50svh-var(--intro-h,0px)/2)] lg:w-[537px] lg:shrink lg:self-start">
+                    <h3 data-reveal="" className="text-[32px] font-medium leading-9 tracking-[-0.04em] lg:text-[40px] lg:leading-10">Website index</h3>
+                    <p data-reveal="" className="text-[18px] leading-7 text-off/80 lg:text-[20px] lg:leading-8">
+                        A closer look at the public pages developed for HACA, including its main website, school sections, course pages,
+                        success stories and SEO landing pages.
+                    </p>
+                </div>
+
+                <div className="flex flex-col gap-6 lg:w-[743px] lg:shrink-0 lg:gap-10">
+                    <div data-reveal="" role="tablist" aria-label="Page groups" className="flex gap-8">
+                        {pageGroups.map((g) => (
+                            <button
+                                key={g.id}
+                                type="button"
+                                role="tab"
+                                aria-selected={tab === g.id}
+                                onClick={() => { setTab(g.id); setAll(false); }}
+                                className={`flex items-start gap-1.5 whitespace-nowrap transition-opacity duration-200 ${tab === g.id ? "" : "opacity-50 hover:opacity-80"}`}
+                            >
+                                <span className="text-[20px] font-medium leading-7 tracking-[-0.01em] text-white lg:text-[24px] lg:leading-8">{g.label}</span>
+                                <span className="text-[14px] leading-5 text-brand">{g.pages.length}</span>
+                            </button>
+                        ))}
+                    </div>
+
+                    <ul data-reveal="" role="tabpanel" className="flex flex-wrap gap-x-5 gap-y-1 lg:gap-x-8 lg:gap-y-2">
+                        {pages.map((p) => (
+                            <li key={p.path}>
+                                <a
+                                    href={p.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-[28px] font-medium leading-9 tracking-[-0.02em] text-white/50 transition-colors duration-150 ease-out hover:text-brand lg:text-[48px] lg:leading-[60px]"
+                                >
+                                    {p.label}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+            <div className="flex justify-center">
+                <button
+                    type="button"
+                    onClick={() => setAll((v) => !v)}
+                    aria-expanded={all}
+                    className="w-full border border-[#4a4a4a] bg-ink px-6 py-[14px] text-[16px] font-medium leading-6 text-off transition-colors duration-200 ease-out hover:border-brand hover:bg-brand hover:text-ink sm:w-auto"
+                >
+                    {all ? "Show fewer pages" : "Explore all pages"}
+                </button>
+            </div>
+        </div>
     );
 }
 
 export default function FeaturedProject() {
-    const cardsRef = useRef<HTMLDivElement>(null);
-    const fan = useMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
-    const { scrollYProgress } = useScroll({ target: cardsRef, offset: ["start end", "center 65%"] });
-    const fanP = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
-
     return (
-        <section
-            id="featured"
-            className="relative w-full overflow-hidden scroll-mt-0"
-            style={{ background: "var(--color-charcoal)", paddingTop: "clamp(3rem, 7vw, 8rem)", paddingBottom: "clamp(3rem, 7vw, 8rem)" }}
-        >
-            <div className="section-content relative" style={{ zIndex: 2 }}>
-                {/* Header */}
-                <div
-                    className="flex flex-col sm:flex-row sm:items-end justify-between gap-6"
-                    style={{ borderBottom: line, paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(2rem, 4vw, 4rem)" }}
-                >
-                    <div>
-                        <Kicker>Featured work</Kicker>
-                        <h2 className="font-display font-black text-ivory leading-none uppercase" style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.5rem)" }}>
-                            <MaskWords text="Built the Digital" />
-                            <br />
-                            <MaskWords text="Platform for HACA" delay={0.12} className="text-gray-cool opacity-50" />
-                        </h2>
-                    </div>
-                    <Magnetic strength={0.35} className="self-start sm:self-auto shrink-0">
-                        <a
-                            href={haca.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2.5 font-mono text-[10px] tracking-widest uppercase text-emerald-400 bg-emerald-400/10 border border-emerald-400/30 px-5 py-2.5 rounded-full hover:bg-emerald-400/20 transition-colors"
-                        >
-                            <LiveDot />
-                            Live in production
-                        </a>
-                    </Magnetic>
-                </div>
-
-                {/* Visual + intro */}
-                <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
-                    <div className="relative">
-                        <BrowserMock />
-                        <div className="absolute -top-5 right-2 sm:-right-4 hidden sm:block">
-                            <Toast icon="↻" title="Leads synced" sub="Google Sheets · every 1 min" />
-                        </div>
-                        <div className="absolute -bottom-6 left-2 sm:-left-5 hidden sm:block">
-                            <Toast icon="{ }" title="JSON-LD on 35+ pages" sub="sitemap · robots · metadata" />
-                        </div>
+        <section id="featured" className="bg-ink text-white">
+            <div className="mx-auto flex max-w-[1440px] flex-col gap-[60px] px-5 py-[30px] lg:px-[60px] lg:pb-5 lg:pt-10">
+                <div className="flex flex-col gap-[30px] lg:gap-10">
+                    <div className="flex justify-center">
+                        <Chip>Featured work</Chip>
                     </div>
 
-                    <div>
-                        <motion.p
-                            className="font-mono text-xs tracking-widest uppercase mb-5"
-                            style={{ color: BRAND }}
-                            initial={{ opacity: 0, x: -12 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, ease }}
-                        >
-                            {DATES}
-                        </motion.p>
-                        <motion.p
-                            className="text-gray-lighter leading-relaxed mb-8"
-                            style={{ maxWidth: "52ch", fontSize: "clamp(0.95rem, 1.3vw, 1.1rem)" }}
-                            initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
-                            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, ease, delay: 0.15 }}
-                        >
-                            {SUMMARY}
-                        </motion.p>
+                    <div className="flex flex-col gap-[30px] lg:flex-row lg:gap-10">
+                        {/* On phones the image sits between the title and the details */}
+                        <div className="contents lg:flex lg:flex-1 lg:flex-col lg:gap-10">
+                            <h2 data-reveal="" className="order-1 text-[40px] font-medium leading-[42px] tracking-[-0.04em] lg:text-[64px] lg:leading-[64px]">
+                                Built the digital
+                                <br />
+                                platform for HACA
+                            </h2>
 
-                        {/* Technical implementation */}
-                        <div className="py-5 mb-9" style={{ borderTop: line, borderBottom: line }}>
-                            <p className="font-mono text-[10px] tracking-widest uppercase text-ivory/35 mb-3">Technical implementation</p>
-                            <div className="flex flex-wrap gap-2">
-                                {STACK.map((t) => (
-                                    <span
-                                        key={t}
-                                        className="font-mono text-[10px] tracking-wider uppercase text-ivory/70 border px-4 py-1.5 rounded-full"
-                                        style={{ borderColor: "rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)" }}
-                                    >
-                                        {t}
-                                    </span>
-                                ))}
+                            <div className="order-3 flex flex-col gap-6 lg:gap-8">
+                                <p data-reveal="" className="text-[16px] leading-6 text-brand lg:text-[18px] lg:leading-7">February 2026 – January 2027</p>
+                                <p data-reveal="" className="text-[18px] leading-7 text-off/80 lg:text-[20px] lg:leading-8">
+                                    I developed and maintained HACA&apos;s public website and internal platforms. The project includes a multi-page
+                                    marketing website, an admin CMS for content management and an HR portal for recruitment.
+                                </p>
+                                <dl data-reveal="" className="flex flex-col gap-4 sm:flex-row sm:gap-12">
+                                    <div className="flex flex-col gap-1">
+                                        <dt className="text-[18px] font-medium leading-[26px]">Leads synced</dt>
+                                        <dd className="text-[16px] leading-6 text-brand">Google Sheets, every 1 min</dd>
+                                    </div>
+                                    <div className="flex flex-col gap-1">
+                                        <dt className="text-[18px] font-medium leading-[26px]">JSON-LD on 35+ pages</dt>
+                                        <dd className="text-[16px] leading-6 text-brand">Sitemap, robots, metadata</dd>
+                                    </div>
+                                </dl>
+                                <ul data-reveal="" className="flex flex-wrap gap-2">
+                                    {TECH.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
+                                </ul>
+                                <div data-reveal="" className="flex flex-col gap-3 sm:flex-row">
+                                    <SquareButton href="/projects/haca" external={false}>Read the case study</SquareButton>
+                                    <SquareButton href={SITE} variant="outline">Visit live website</SquareButton>
+                                </div>
                             </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-3">
-                            <Magnetic strength={0.25}>
-                                <Link
-                                    href="/projects/haca"
-                                    className="group inline-flex items-center gap-3 rounded-full bg-ivory text-charcoal font-semibold text-sm px-7 py-3.5 hover:bg-white transition-colors"
-                                    style={{ boxShadow: `0 10px 40px -12px ${BRAND}AA` }}
-                                >
-                                    Read the Case Study
-                                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                </Link>
-                            </Magnetic>
-                            <Magnetic strength={0.25}>
-                                <a
-                                    href={haca.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group inline-flex items-center gap-3 rounded-full text-ivory text-sm px-7 py-3.5 transition-colors hover:bg-white/5 backdrop-blur"
-                                    style={{ border: "1px solid rgba(255,255,255,0.18)" }}
-                                >
-                                    Visit Live Website
-                                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                                </a>
-                            </Magnetic>
+                        <div data-reveal="" className="relative order-2 aspect-[350/260] overflow-hidden bg-panel w-full lg:aspect-auto lg:h-[568px] lg:w-[537px] lg:shrink-0">
+                            <ShimmerImage src="/design/haca.webp" alt="HACA logo on a blue background" fill sizes="(min-width: 1024px) 537px, 100vw" className="object-cover duration-500" />
                         </div>
                     </div>
                 </div>
 
-                {/* What I worked on */}
-                <div style={{ marginTop: "clamp(4rem, 8vw, 7rem)" }}>
-                    <Kicker>What I worked on</Kicker>
-                    <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                        {WORKED_ON.map((w, i) => (
-                            <WorkCard key={w.title} i={i} progress={fanP} fan={fan}>
-                                <Spotlight
-                                    className="cursor-target h-full rounded-3xl"
-                                    style={{ background: "rgba(26,26,29,0.8)", border: line, backdropFilter: "blur(10px)" }}
-                                >
-                                    <div className="p-7 sm:p-8">
-                                        <span className="font-mono text-[11px] tracking-widest text-ivory/40">0{i + 1}</span>
-                                        <h3 className="font-display font-bold text-ivory text-xl sm:text-2xl mt-6 mb-3">{w.title}</h3>
-                                        <p className="text-sm text-gray-lighter leading-relaxed">{w.text}</p>
-                                    </div>
-                                </Spotlight>
-                            </WorkCard>
-                        ))}
-                    </div>
+                <div className="flex flex-col items-center gap-[30px] lg:gap-10">
+                    <h3 data-reveal="" className="text-[32px] font-medium leading-9 tracking-[-0.04em] lg:text-[40px] lg:leading-10">What I worked on</h3>
+                    <div data-reveal="" className="flex w-full justify-center"><Accordion /></div>
                 </div>
 
-                {/* Website Index */}
-                <PageExplorer />
+                <WebsiteIndex />
             </div>
         </section>
     );

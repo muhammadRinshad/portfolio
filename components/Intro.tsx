@@ -16,10 +16,10 @@ import { useEffect, useRef, useState } from "react";
  * on exactly the same spots, then cross-fade to them.
  */
 
-const LINES = ["MUHAMMED", "RINSHAD"];
+const LINES = ["Muhammed", "Rinshad"];
 const LABEL = "Hi, I'm";
 const IVORY = [245, 245, 240];
-const CHARCOAL = [26, 26, 29];
+const CHARCOAL = [16, 16, 16]; // hero name colour (ink)
 
 // Timeline (ms)
 const T_LABEL = 250;      // "Hi, I'm" starts typing
@@ -98,7 +98,9 @@ export default function Intro() {
         let finished = false;
         const heroH1 = document.querySelector<HTMLElement>("#home h1");
         const heroLabel = document.querySelector<HTMLElement>("#home [data-hero-label]");
-        const heroRole = document.querySelector<HTMLElement>("#home [data-hero-role]");
+        // The role tag exists twice (phone and web layouts); use the one on screen.
+        const heroRole = Array.from(document.querySelectorAll<HTMLElement>("#home [data-hero-role]"))
+            .find((el) => el.getClientRects().length > 0) ?? null;
         const heroEls = [heroH1, heroLabel, heroRole];
         const heroLetters = heroH1 ? Array.from(heroH1.querySelectorAll<HTMLElement>("span span")) : [];
         const showHero = (el: HTMLElement | null) => {
@@ -118,6 +120,9 @@ export default function Intro() {
             html.style.overflow = prevOverflow;
             heroEls.forEach(showHero);
             setDone(true);
+            // lets the hero's name animation know the intro has handed over
+            document.documentElement.dataset.introDone = "1";
+            window.dispatchEvent(new Event("intro:done"));
         };
 
         // Skip: fade the overlay out quickly and hand over.
@@ -146,6 +151,7 @@ export default function Intro() {
             Object.assign(name.style, {
                 left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`,
                 fontSize: cs.fontSize, lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing,
+                fontFamily: cs.fontFamily, fontWeight: cs.fontWeight,
             });
             const ls = getComputedStyle(heroLabel);
             Object.assign(label.style, {
@@ -278,9 +284,9 @@ export default function Intro() {
             });
             const size = vw < 640 ? 0.9 : 1.1; // tiny dots, densely packed
 
-            // Circle opens from the photo (right half on desktop, lower middle on phones).
-            const ocx = vw >= 1024 ? vw * 0.75 : vw * 0.5;
-            const ocy = vw >= 1024 ? vh * 0.58 : vh * 0.72;
+            // Circle opens from the portrait (centred, near the bottom).
+            const ocx = vw * 0.5;
+            const ocy = vw >= 1024 ? vh * 0.62 : vh * 0.72;
             const maxR = Math.hypot(Math.max(ocx, vw - ocx), Math.max(ocy, vh - ocy)) + 2;
 
             let lEnd: { x: number; y: number } | null = null;
@@ -401,7 +407,7 @@ export default function Intro() {
                     onClick={() => skipRef.current()}
                     aria-hidden="true"
                 >
-                    <div ref={bgRef} className="absolute inset-0" style={{ background: "#1A1A1D" }} />
+                    <div ref={bgRef} className="absolute inset-0" style={{ background: "#101010" }} />
                     <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
                     <span
                         ref={labelRef}
@@ -412,8 +418,8 @@ export default function Intro() {
                     </span>
                     <h1
                         ref={nameRef}
-                        className="absolute font-display font-black leading-[0.88] tracking-tighter m-0"
-                        style={{ opacity: 0, color: "#F5F5F0", transformOrigin: "0 0", willChange: "transform", fontSize: "clamp(2.8rem, 8vw, 7rem)" }}
+                        className="absolute m-0"
+                        style={{ opacity: 0, color: "#F5F5F0", transformOrigin: "0 0", willChange: "transform" }}
                     >
                         {LINES.map((ln) => (
                             <span key={ln} className="block whitespace-nowrap">
@@ -423,7 +429,7 @@ export default function Intro() {
                             </span>
                         ))}
                     </h1>
-                    <span className="absolute bottom-6 right-6 font-mono text-[10px] tracking-widest uppercase text-ivory/30">
+                    <span className="absolute bottom-6 right-6 font-semimono text-[11px] tracking-widest uppercase text-ivory/30">
                         Tap to skip
                     </span>
                 </div>

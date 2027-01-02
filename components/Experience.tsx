@@ -1,126 +1,63 @@
-"use client";
+import { Chip, TwoTone } from "./site/ui";
 
-import { motion } from "framer-motion";
-
-const experiences: { id: number; role: string; company: string; period: string; description: string; points?: string[] }[] = [
+const JOBS = [
     {
-        id: 1,
-        role: "Full-Stack Developer",
-        company: "HACA, Calicut",
-        period: "February 2026 – January 2027",
-        description: "Developing and maintaining the academy's public website and internal platforms.",
-        points: [
-            "Website and landing page development.",
-            "Admin CMS development.",
-            "HR portal development.",
-            "Lead management and data synchronisation.",
-            "Website metadata and structured data implementation.",
-        ],
+        role: "MERN Stack Trainee",
+        place: "HACA, Calicut",
+        dates: "June 2025 – January 2026",
+        text: "Practical training in full-stack development, with projects involving social media, music streaming and e-commerce functionality.",
+        months: 8,
+        latest: false,
     },
     {
-        id: 2,
-        role: "MERN Stack Trainee",
-        company: "HACA, Calicut",
-        period: "June 2025 – January 2026",
-        description: "Practical training in full-stack development, with projects involving social media, music streaming and e-commerce functionality.",
+        role: "Full-Stack Developer",
+        place: "HACA, Calicut",
+        dates: "February 2026 – January 2027",
+        text: "Developing and maintaining the academy's public website and internal platforms: landing pages, admin CMS, HR portal, lead management and data synchronisation, website metadata and structured data.",
+        months: 12,
+        latest: true,
     },
 ];
 
-const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const TOTAL = JOBS.reduce((n, j) => n + j.months, 0);
 
 export default function Experience() {
     return (
-        <section
-            id="experience"
-            className="w-full bg-transparent"
-            style={{ padding: "clamp(1rem, 4vw, 6rem) 0" }}
-        >
-            <div className="section-content">
-
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.65, ease }}
-                    className="flex items-end justify-between"
-                    style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1rem, 2.5vw, 2.5rem)" }}
-                >
-                    <div>
-                        <div className="flex items-center gap-4 mb-4">
-                            <div className="h-[1px] w-10 bg-gray-cool" />
-                            <span className="text-gray-cool font-mono text-xs tracking-widest uppercase">
-                                Professional Experience
-                            </span>
-                        </div>
-                        <h2
-                            className="font-display font-black text-ivory leading-none uppercase"
-                            style={{ fontSize: "clamp(2.2rem, 4.5vw, 4.5rem)" }}
-                        >
-                            What I&apos;ve Learned
-                            <br />
-                            <span className="text-gray-cool opacity-50">and Worked With</span>
-                        </h2>
-                    </div>
-                </motion.div>
-
-                {/* Entries */}
-                <div className="flex flex-col">
-                    {experiences.map((item, i) => (
-                        <motion.div
-                            key={item.id}
-                            initial={{ opacity: 0, y: 28 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.15 }}
-                            transition={{ duration: 0.6, ease, delay: i * 0.12 }}
-                            className="group grid grid-cols-1 lg:grid-cols-[420px_1fr] lg:gap-20"
-                            style={{ padding: "clamp(0.75rem, 2vw, 3rem) 0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}
-                        >
-                            {/* Left — period + type badge (desktop only) */}
-                            <div className="hidden lg:flex lg:flex-col gap-4 lg:pt-1">
-                                <span className="font-mono text-[11px] tracking-widest text-ivory/40 uppercase whitespace-nowrap">
-                                    {item.period}
-                                </span>
-                            </div>
-
-                            {/* Right — content */}
-                            <div>
-                                <h3
-                                    className="font-display font-bold text-ivory group-hover:text-gray-cool transition-colors duration-300"
-                                    style={{ fontSize: "clamp(1.1rem, 1.8vw, 1.4rem)", marginBottom: "0.35rem" }}
-                                >
-                                    {item.role}
-                                </h3>
-                                {/* Period shown inline on mobile */}
-                                <p className="font-mono text-[10px] tracking-wider text-ivory/30 uppercase lg:hidden" style={{ marginBottom: "0.4rem" }}>
-                                    {item.period}
-                                </p>
-                                <p className="font-mono text-xs tracking-wider text-gray-cool uppercase" style={{ marginBottom: "0.75rem" }}>
-                                    {item.company}
-                                </p>
-                                <div
-                                    className="w-8"
-                                    style={{ height: "1px", background: "rgba(255,255,255,0.12)", marginBottom: "0.75rem" }}
-                                />
-                                <p className="text-gray-lighter text-sm leading-relaxed" style={{ marginBottom: "0.75rem", maxWidth: "56ch" }}>
-                                    {item.description}
-                                </p>
-
-                                {item.points && (
-                                    <ul className="flex flex-col gap-2">
-                                        {item.points.map((pt) => (
-                                            <li key={pt} className="flex gap-3 text-sm text-gray-lighter leading-relaxed">
-                                                <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full bg-gray-cool" />
-                                                {pt}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                        </motion.div>
-                    ))}
+        <section id="experience" className="relative bg-white text-ink">
+            <div className="mx-auto flex max-w-[1440px] flex-col gap-[30px] px-5 py-[30px] lg:gap-10 lg:px-[60px] lg:py-5">
+                <div className="flex flex-col items-start gap-5">
+                    <Chip tone="light">Experience</Chip>
+                    <TwoTone first="What I've learned" second="and worked with" className="text-[40px] leading-[42px] lg:text-[64px] lg:leading-[64px]" />
                 </div>
 
+                {/* On web, each bar's width shows how long the job lasted; the bars touch */}
+                <ol className="flex flex-col gap-[30px] lg:flex-row lg:gap-0">
+                    {JOBS.map((j) => (
+                        <li
+                            key={j.role}
+                            data-reveal=""
+                            className="flex flex-col gap-6 lg:gap-8 lg:[width:var(--w)]"
+                            style={{ "--w": `${(j.months / TOTAL) * 100}%` } as React.CSSProperties}
+                        >
+                            <div className={`group relative flex h-[72px] items-center overflow-hidden px-6 lg:h-[120px] lg:px-8 ${j.latest ? "bg-brand" : "hatch bg-off [--hatch-alpha:0.3]"}`}>
+                                {!j.latest && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute inset-y-0 left-0 w-2 bg-brand transition-[width] duration-[600ms] ease-out group-hover:w-full"
+                                    />
+                                )}
+                                <span className="relative text-[16px] font-medium leading-6 tracking-[-0.01em] lg:text-[20px] lg:leading-7">{j.dates}</span>
+                            </div>
+                            <div className="flex flex-col gap-3">
+                                <h3 className="text-[28px] font-medium leading-[34px] tracking-[-0.04em] lg:text-[40px] lg:leading-[48px]">{j.role}</h3>
+                                <p className="text-[16px] font-medium leading-[1.4] lg:text-[18px]">{j.place}</p>
+                                <p className={`text-[16px] leading-[26px] text-body-light lg:text-[18px] lg:leading-7 ${j.latest ? "lg:max-w-[640px]" : "lg:max-w-[448px]"}`}>
+                                    {j.text}
+                                </p>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
             </div>
         </section>
     );

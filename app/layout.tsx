@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Host_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+const hostGrotesk = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-host-grotesk", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Muhammed Rinshad — MERN Stack Developer",
@@ -37,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${hostGrotesk.variable} ${geistMono.variable}`}>
       <body className="antialiased bg-charcoal-dark text-ivory selection:bg-gray-cool selection:text-ivory">
         {children}
       </body>

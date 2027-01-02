@@ -7,7 +7,7 @@ export const haca = {
     fullName: "Haris & Co Academy",
     tagline: "Full-Stack Website & Admin Platform",
     role: "Full-Stack Developer",
-    timeline: "Feb 2026 – Present",
+    timeline: "Feb 2026 – Jan 2027",
     type: "Production website for an ed-tech academy",
     summary:
         "I built and maintain HACA's public website and the in-house tools behind it: a fast, SEO-focused marketing site, an admin panel where the team manages content without touching code, and an HR portal for hiring.",
@@ -175,6 +175,7 @@ export const localSeoPages = [
 
 /** Public pages of the HACA site, grouped for the homepage page explorer.
  *  Left out: Finance School + its blog posts, test/system pages, admin/HR logins and [slug] templates. */
+// Public pages, from the site's sitemap. Test, system and login-only pages are left out.
 export const pageGroups: { id: string; label: string; pages: { label: string; path: string; href: string }[] }[] = [
     {
         id: "brand", label: "Brand pages", pages: [
@@ -195,14 +196,21 @@ export const pageGroups: { id: string; label: string; pages: { label: string; pa
             ["/tech-school/tech-courses", "Tech courses"],
             ["/design-school", "Design School"],
             ["/design-school/courses", "Design courses"],
-            ["/design-school/courses/ai-graphic-design", "AI graphic design"],
             ["/design-school/courses/creative-design", "Creative design"],
+            ["/design-school/courses/ai-graphic-design", "AI graphic design"],
             ["/design-school/courses/video-editing-and-production", "Video editing & production"],
+            ["/finance-school", "Finance School"],
             ["/blog", "Blog"],
+            ["/blog/career-in-accounting-and-finance", "Career in accounting & finance"],
+            ["/blog/non-cash-expenses", "Non-cash expenses"],
+            ["/blog/top-4-tools-used-in-accounting", "Top 4 accounting tools"],
+            ["/blog/what-is-financial-planning", "What is financial planning"],
+            ["/blog/what-is-tax-planning", "What is tax planning"],
             ["/careers", "Careers"],
             ["/creators-club", "Creators Club"],
             ["/contact", "Contact"],
             ["/enquire", "Enquire"],
+            ["/ae", "HACA UAE"],
             ["/privacy-policy", "Privacy policy"],
             ["/terms-conditions", "Terms & conditions"],
         ].map(([path, label]) => ({ label, path, href: `${SITE}${path}` })),
@@ -213,21 +221,20 @@ export const pageGroups: { id: string; label: string; pages: { label: string; pa
             ["/data-analytics-with-AI", "Data Analytics with AI"],
             ["/python-development-with-AI", "Python Development with AI"],
             ["/social-media-careers", "Social Media Careers"],
-            ...["kerala", "calicut", "kochi", "trivandrum", "thrissur", "kannur", "kasaragod", "kollam", "malappuram", "palakkad", "wayanad", "malayalam"]
+            ...["kerala", "calicut", "kannur", "kasaragod", "kochi", "kollam", "malappuram", "malayalam", "palakkad", "thrissur", "trivandrum", "wayanad"]
                 .map((c) => [`/digital-marketing-course-in-${c}`, `Digital marketing · ${c[0].toUpperCase()}${c.slice(1)}`]),
             ["/online-digital-marketing-course-in-india", "Digital marketing · Online, India"],
             ["/coding-courses-in-kerala", "Coding · Kerala"],
-            ["/python-course-in-calicut", "Python · Calicut"],
             ["/data-analytics-course-in-kerala", "Data analytics · Kerala"],
             ["/data-analytics-course-in-trivandrum", "Data analytics · Trivandrum"],
             ["/online-data-analytics-course-in-kerala", "Data analytics · Online, Kerala"],
-            ["/ui-ux-design-course-in-calicut", "UI/UX design · Calicut"],
+            ["/python-course-in-calicut", "Python · Calicut"],
+            ["/graphic-design-classes-online", "Graphic design · Online"],
             ["/graphic-designing-course-in-calicut", "Graphic design · Calicut"],
             ["/graphic-designing-course-in-kerala", "Graphic design · Kerala"],
-            ["/graphic-design-classes-online", "Graphic design · Online"],
+            ["/ui-ux-design-course-in-calicut", "UI/UX design · Calicut"],
             ["/video-editing-course-in-calicut", "Video editing · Calicut"],
             ["/video-editing-and-production-course-in-kerala", "Video editing · Kerala"],
-            ["/ae", "HACA UAE"],
             ["/ae/digital-marketing-course-in-dubai", "Digital marketing · Dubai"],
             ["/ae/digital-marketing-course-in-sharjah", "Digital marketing · Sharjah"],
         ].map(([path, label]) => ({ label, path, href: `${SITE}${path}` })),
